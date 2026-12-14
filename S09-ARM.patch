@@ -1,0 +1,172 @@
+diff --git a/source/common/CMakeLists.txt b/source/common/CMakeLists.txt
+--- a/source/common/CMakeLists.txt
++++ b/source/common/CMakeLists.txt
+@@ -108,7 +108,7 @@
+ 
+     # Add Arm intrinsics files here.
+     set(C_SRCS_NEON asm-primitives.cpp pixel-prim.h pixel-prim.cpp filter-prim.h filter-prim.cpp dct-prim.h dct-prim.cpp loopfilter-prim.cpp loopfilter-prim.h intrapred-prim.cpp arm64-utils.cpp arm64-utils.h fun-decls.h sao-prim.cpp  mem-neon.h)
+-    set(C_SRCS_NEON_DOTPROD filter-neon-dotprod.cpp pixel-prim-neon-dotprod.cpp)
++    set(C_SRCS_NEON_DOTPROD filter-neon-dotprod.cpp pixel-prim-neon-dotprod.cpp sao-prim-neon-dotprod.cpp)
+     set(C_SRCS_NEON_I8MM filter-neon-i8mm.cpp)
+     set(C_SRCS_SVE sao-prim-sve.cpp dct-prim-sve.cpp filter-prim-sve.h filter-prim-sve.cpp pixel-prim-sve.cpp)
+     set(C_SRCS_SVE2 sao-prim-sve2.cpp pixel-prim-sve2.cpp)
+diff --git a/source/common/aarch64/sao-prim.h b/source/common/aarch64/sao-prim.h
+--- a/source/common/aarch64/sao-prim.h
++++ b/source/common/aarch64/sao-prim.h
+@@ -56,6 +56,9 @@
+ 
+ namespace X265_NS {
+ void setupSaoPrimitives_neon(EncoderPrimitives &p);
++#if defined(HAVE_NEON_DOTPROD) && X265_DEPTH == 10 && !defined(__AARCH64EB__)
++void setupSaoPrimitives_neon_dotprod(EncoderPrimitives &p);
++#endif
+ 
+ #if defined(HAVE_SVE) && HAVE_SVE_BRIDGE
+ void setupSaoPrimitives_sve(EncoderPrimitives &p);
+diff --git a/source/common/aarch64/asm-primitives.cpp b/source/common/aarch64/asm-primitives.cpp
+--- a/source/common/aarch64/asm-primitives.cpp
++++ b/source/common/aarch64/asm-primitives.cpp
+@@ -687,6 +687,9 @@
+     {
+         setupFilterPrimitives_neon_dotprod(p);
+         setupPixelPrimitives_neon_dotprod(p);
++#if X265_DEPTH == 10 && !defined(__AARCH64EB__)
++        setupSaoPrimitives_neon_dotprod(p);
++#endif
+     }
+ #endif
+ #ifdef HAVE_NEON_I8MM
+diff --git a/source/common/aarch64/sao-prim-neon-dotprod.cpp b/source/common/aarch64/sao-prim-neon-dotprod.cpp
+new file mode 100644
+--- /dev/null
++++ b/source/common/aarch64/sao-prim-neon-dotprod.cpp
+@@ -0,0 +1,129 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++// Main10 SAO edge histograms. Direction and sign-buffer handling adapted from
++// sao-prim.cpp, Copyright (C) 2024 MulticoreWare, Inc; author Hari Limaye.
++#include "sao-prim.h"
++#include <utility>
++
++#if X265_DEPTH == 10 && !defined(__AARCH64EB__)
++namespace X265_NS {
++namespace {
++
++struct EdgeBin
++{
++    int32x4_t low, high, number;
++
++    template<int type>
++    inline void add(int8x16_t edge, int8x16_t lo, int8x16_t hi)
++    {
++        const int8x16_t m = vreinterpretq_s8_u8(vceqq_s8(edge, vdupq_n_s8(type)));
++        // Each selected byte is -1, so all three results are negated.
++        low = vdotq_s32(low, m, lo);
++        high = vdotq_s32(high, m, hi);
++        number = vdotq_s32(number, m, vdupq_n_s8(1));
++    }
++
++    inline int32x4_t residual() const
++    {
++        // d = signed(low_byte ^ 128) + 128 + 256 * signed(high_byte).
++        // At most 64*64 ten-bit residuals: |sum| <= 4,190,208.
++        return vmlaq_n_s32(vmlaq_n_s32(low, number, 128), high, 256);
++    }
++};
++
++static inline int32x4_t reduce4(int32x4_t a, int32x4_t b, int32x4_t c, int32x4_t d)
++{
++    return vpaddq_s32(vpaddq_s32(a, b), vpaddq_s32(c, d));
++}
++
++template<int dir>
++static inline void edgeStats(const int16_t *diff, const pixel *rec, intptr_t stride,
++                             int8_t *up, int8_t *tmp, int width, int height,
++                             int32_t *stats, int32_t *count)
++{
++    static const int8_t idx[16] = {
++        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
++    };
++    EdgeBin b0 = {}, b1 = {}, b2 = {}, b3 = {}, b4 = {};
++    const intptr_t delta = dir == 0 ? 1 : stride + (dir == 2) - (dir == 3);
++    if (dir != 0)
++        for (int x = 0; x < width; x += 16)
++            vst1q_s8(up + x, vnegq_s8(vld1q_s8(up + x)));
++
++    for (int y = 0; y < height; ++y)
++    {
++        int8x16_t prev = vdupq_n_s8(0);
++        if (dir == 0)
++            prev = vdupq_n_s8(x265_signOf(rec[-1] - rec[0]));
++        if (dir == 2)
++            tmp[0] = x265_signOf(rec[-1] - rec[stride]);
++
++        for (int x = 0; x < width; x += 16)
++        {
++            const int8x16_t next = signOf_neon(rec + x, rec + x + delta);
++            const int8x16_t prior = dir == 0 ? vextq_s8(prev, next, 15) : vld1q_s8(up + x);
++            if (dir == 0)
++                prev = next;
++            else if (dir == 2)
++                vst1q_s8(tmp + x + 1, next);
++            else
++                vst1q_s8(up + x - (dir == 3), next);
++
++            // A sentinel outside [-2, 2] prevents padded pixels from voting.
++            const uint8x16_t inactive = vcgeq_s8(vld1q_s8(idx), vdupq_n_s8(width - x));
++            const int8x16_t edge = vbslq_s8(inactive, vdupq_n_s8(-3), vsubq_s8(next, prior));
++            const uint8x16x2_t bytes = vld2q_u8(reinterpret_cast<const uint8_t *>(diff + x));
++            const int8x16_t lo = vreinterpretq_s8_u8(veorq_u8(bytes.val[0], vdupq_n_u8(128)));
++            const int8x16_t hi = vreinterpretq_s8_u8(bytes.val[1]);
++            // SAO::s_eoTable order in the destination.
++            b0.add< 0>(edge, lo, hi);
++            b1.add<-2>(edge, lo, hi);
++            b2.add<-1>(edge, lo, hi);
++            b3.add< 1>(edge, lo, hi);
++            b4.add< 2>(edge, lo, hi);
++        }
++        if (dir == 2)
++            std::swap(up, tmp);
++        if (dir == 3)
++            up[width - 1] = x265_signOf(rec[width] - rec[width - 1 + stride]);
++        diff += MAX_CU_SIZE;
++        rec += stride;
++    }
++    const int32x4_t n = reduce4(b0.number, b1.number, b2.number, b3.number);
++    const int32x4_t v = reduce4(b0.residual(), b1.residual(), b2.residual(), b3.residual());
++    vst1q_s32(stats, vsubq_s32(vld1q_s32(stats), v));
++    vst1q_s32(count, vsubq_s32(vld1q_s32(count), n));
++    stats[4] -= vaddvq_s32(b4.residual());
++    count[4] -= vaddvq_s32(b4.number);
++}
++
++static void E0(const int16_t *d, const pixel *r, intptr_t s,
++               int w, int h, int32_t *st, int32_t *n)
++{
++    edgeStats<0>(d, r, s, nullptr, nullptr, w, h, st, n);
++}
++static void E1(const int16_t *d, const pixel *r, intptr_t s, int8_t *up,
++               int w, int h, int32_t *st, int32_t *n)
++{
++    edgeStats<1>(d, r, s, up, nullptr, w, h, st, n);
++}
++static void E2(const int16_t *d, const pixel *r, intptr_t s, int8_t *up, int8_t *tmp,
++               int w, int h, int32_t *st, int32_t *n)
++{
++    edgeStats<2>(d, r, s, up, tmp, w, h, st, n);
++}
++static void E3(const int16_t *d, const pixel *r, intptr_t s, int8_t *up,
++               int w, int h, int32_t *st, int32_t *n)
++{
++    edgeStats<3>(d, r, s, up, nullptr, w, h, st, n);
++}
++
++} // anonymous namespace
++void setupSaoPrimitives_neon_dotprod(EncoderPrimitives &p)
++{
++    p.saoCuStatsE0 = E0;
++    p.saoCuStatsE1 = E1;
++    p.saoCuStatsE2 = E2;
++    p.saoCuStatsE3 = E3;
++}
++} // namespace X265_NS
++#endif

@@ -1,5 +1,13 @@
 # Codec Autoresearch
 
+## Latest research
+
+[**S09 · ARM and x86 edge statistics**](S09.md) — On one M3 Max, four routines took 12–28% less time in grouped tests. Whole-encoder timing was inconclusive. A separate AVX2 patch reduced elapsed time by 11.92% on one 96-frame, single-core virtual-machine test. Physical replication is open.
+
+[View the evidence and failed controls](S09.md) · [Choose a replication task](REPLICATION.md) · [Check the arithmetic](verify_s09.py)
+
+## S04 · Exact lookahead
+
 Can an encoder do less work and still produce exactly the same video file? This first experiment tests a small change to [x265 4.4](https://github.com/Multicorewareinc/x265/tree/8a37c0476b0399002f45c371bfafaea1c3176838). It includes the [patch](intra.patch), [protocol](PROTOCOL.md), [raw timings and checks](results.json) and [operation counts](work.json).
 
 **S04 · 14 December 2026 · primary target missed.** The two primary workloads took 1.46% and 1.75% less elapsed time on one Apple M3 Max. The target was at least 3% on each. An exploratory slide presentation took **4.56% less elapsed time** across six paired trials (median), with identical HEVC bytes. The one natural clip was effectively flat. Independent replication is needed.
