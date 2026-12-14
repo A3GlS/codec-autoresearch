@@ -1,0 +1,44 @@
+{
+  "editor": {
+    "blocks": 816000,
+    "intra": 5386444,
+    "ref": 9792000,
+    "sha256": "447a9e5d23e6064d57725ff2ec55f4dafdb2c255a951b809888891a6c027da00"
+  },
+  "moving": {
+    "blocks": 489600,
+    "intra": 1174241,
+    "ref": 5875200,
+    "sha256": "2eeb01676c2ad5556d0cf6f59d0a4875e42e88c47c6e4b5961726c645bf4b10b"
+  },
+  "panel": {
+    "blocks": 816000,
+    "intra": 3709091,
+    "ref": 9792000,
+    "sha256": "34759e431db1bd9f35b97184d2bf99210fbbc338790d2ff2d9f2a66214dfa660"
+  },
+  "river": {
+    "blocks": 489600,
+    "intra": 5670623,
+    "ref": 5875200,
+    "sha256": "a8c374b187334dcf2f00621b405c6b3eb788b20e11315f4cb611b94fc3606ea0"
+  },
+  "scroll": {
+    "blocks": 326400,
+    "intra": 836234,
+    "ref": 3916800,
+    "sha256": "335b6f5859206bee1f55e7391f194f69cdb310209d1dcb8cda2d0fed4b2b51be"
+  },
+  "slides": {
+    "blocks": 816000,
+    "intra": 1381281,
+    "ref": 9792000,
+    "sha256": "0087651b99e4665688ed8b06faf11f7d08feabaf648d6be9182c719bce90d7d7"
+  },
+  "tiles": {
+    "blocks": 326400,
+    "intra": 1568484,
+    "ref": 3916800,
+    "sha256": "14ced4507d73bba11bbd8ad492dda0f27b0f5653732906f9d9d70d8e59bee565"
+  }
+}

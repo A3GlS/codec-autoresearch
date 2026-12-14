@@ -1,0 +1,39 @@
+"""Build pristine local x265 in a new directory. No install or network."""
+import sys, zipfile, subprocess, platform, shutil
+from pathlib import Path
+from bench import dump, sha, utc
+REV='e444744c03978c1fb4e037168967020cf2648427'
+URL=f'https://github.com/Multicorewareinc/x265/archive/{REV}.zip'
+HASH='000262a3f2b03a94ffe10d07f7e97bc9b1d0e1b85709f8d835159115b9bb03fd'
+FLAGS='-DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=Release -DHIGH_BIT_DEPTH=ON -DMAIN12=OFF -DENABLE_SHARED=OFF -DENABLE_CLI=ON'.split()
+def build(z,d):
+    if sha(z)!=HASH: raise ValueError('archive mismatch')
+    d.mkdir(parents=True)
+    with zipfile.ZipFile(z) as f:
+        if f.comment.decode()!=REV: raise ValueError('revision')
+        f.extractall(d)
+    src=d/('x265-'+REV)
+    # Upstream archive contains stale 4.0 metadata. Correct only the build label.
+    (src/'x265Version.txt').write_text(f'repositorychangeset: {REV[:9]}\nreleasetagdistance: 0\nreleasetag: 4.2\n')
+    info=dict(start=utc(),revision=REV,url=URL,archive_sha256=HASH,flags=FLAGS,
+              host=platform.platform(),script=sha(__file__),status='building')
+    def version(*args):
+        return subprocess.check_output(args,stderr=subprocess.STDOUT,text=True,timeout=15)
+    dump(d/'build.json',info)
+    try:
+        info.update(cmake=version('cmake','--version'),compiler=version('clang++','--version'))
+        with (d/'build.log').open('w') as log:
+            for args in [['cmake','-S',str(src/'source'),'-B',str(d/'out'),*FLAGS],
+                         ['cmake','--build',str(d/'out'),'-j4']]:
+                subprocess.run(args,stdout=log,stderr=subprocess.STDOUT,timeout=240,check=True)
+        exe=d/'out/x265'
+        info.update(binary=sha(exe),version=version(str(exe),'--version'))
+        if '10bit' not in info['version'] or 'version 4.2' not in info['version']: raise ValueError(info)
+        info['status']='built'
+    except BaseException:
+        info['status']='failed'
+        raise
+    finally:
+        info['end']=utc()
+        dump(d/'build.json',info)
+if __name__=='__main__': build(Path(sys.argv[1]),Path(sys.argv[2]))

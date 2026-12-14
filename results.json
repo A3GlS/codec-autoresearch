@@ -1,0 +1,2744 @@
+{
+  "builds": {
+    "intra": {
+      "archive": "7b02bde57ba05102dc2a1a77da66cfeb2500018b1494e39e986ac286596e03a0",
+      "binary": "f1eeebe60f6afb4d09112cc824bd948f3443f94ddc5f91e6b4ae76cc7b002475",
+      "end": "2026-12-14T07:36:51.297377+00:00",
+      "flags": [
+        "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DHIGH_BIT_DEPTH=ON",
+        "-DMAIN12=OFF",
+        "-DENABLE_SHARED=OFF",
+        "-DENABLE_CLI=ON",
+        "-DENABLE_TESTS=ON"
+      ],
+      "patches": [
+        "f86eedf12825f5bd34fdce567101aa767a6b1b31bb338165180d7522975aaf4f"
+      ],
+      "revision": "8a37c0476b0399002f45c371bfafaea1c3176838",
+      "start": "2026-12-14T07:36:33.542494+00:00",
+      "status": "built",
+      "version": "x265 [info]: HEVC encoder version 4.4\nx265 [info]: build info [Mac OS X][clang 21.0.0][64 bit] 10bit\nx265 [info]: using cpu capabilities: NEON Neon_DotProd Neon_I8MM\n"
+    },
+    "ref": {
+      "archive": "7b02bde57ba05102dc2a1a77da66cfeb2500018b1494e39e986ac286596e03a0",
+      "binary": "e862be0d00bb795f808f2c0ae918cb5c8aa40d047bab0c3f73ae733aec0ee5e7",
+      "end": "2026-12-14T07:33:25.560755+00:00",
+      "flags": [
+        "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DHIGH_BIT_DEPTH=ON",
+        "-DMAIN12=OFF",
+        "-DENABLE_SHARED=OFF",
+        "-DENABLE_CLI=ON",
+        "-DENABLE_TESTS=ON"
+      ],
+      "patches": [],
+      "revision": "8a37c0476b0399002f45c371bfafaea1c3176838",
+      "start": "2026-12-14T07:33:07.907519+00:00",
+      "status": "built",
+      "version": "x265 [info]: HEVC encoder version 4.4\nx265 [info]: build info [Mac OS X][clang 21.0.0][64 bit] 10bit\nx265 [info]: using cpu capabilities: NEON Neon_DotProd Neon_I8MM\n"
+    }
+  },
+  "hierarchical": {
+    "editor": {
+      "decoded": "3d6a335fc35af34221115a339fa1ecd6870410438bc595be393a98bc6af9ece4",
+      "intra": "ef5012dac63d4b3deb5a4afaee05044b055969c0a07fac18d7c2c7d34cc76971",
+      "ref": "ef5012dac63d4b3deb5a4afaee05044b055969c0a07fac18d7c2c7d34cc76971"
+    },
+    "moving": {
+      "decoded": "b8613d135a4bf9bd03089fb7fe0a17d6d4e33343b65253616769b22fcf2ff0b0",
+      "intra": "e1bd09503dbeb38f2743f02a7e04221ea894e18ceca2c9b26e28fb90747d63f2",
+      "ref": "e1bd09503dbeb38f2743f02a7e04221ea894e18ceca2c9b26e28fb90747d63f2"
+    }
+  },
+  "patch": "f86eedf12825f5bd34fdce567101aa767a6b1b31bb338165180d7522975aaf4f",
+  "stress": {
+    "binaries": {
+      "intra": "f1eeebe60f6afb4d09112cc824bd948f3443f94ddc5f91e6b4ae76cc7b002475",
+      "ref": "e862be0d00bb795f808f2c0ae918cb5c8aa40d047bab0c3f73ae733aec0ee5e7"
+    },
+    "cases": [
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/flat.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16"
+        ],
+        "input_sha256": "ede6927752ea9236e90bb8cbbb61b82282bc804b6712bf131c06b7687c905ca5",
+        "intra": "379f6bb9ec252785d3b92945a19f38eb18533d7dc5e8a1eb3c8101cecf00705a",
+        "mode": "default",
+        "ref": "379f6bb9ec252785d3b92945a19f38eb18533d7dc5e8a1eb3c8101cecf00705a",
+        "scene": "flat",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/flat.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--hme"
+        ],
+        "input_sha256": "ede6927752ea9236e90bb8cbbb61b82282bc804b6712bf131c06b7687c905ca5",
+        "intra": "379f6bb9ec252785d3b92945a19f38eb18533d7dc5e8a1eb3c8101cecf00705a",
+        "mode": "hierarchical",
+        "ref": "379f6bb9ec252785d3b92945a19f38eb18533d7dc5e8a1eb3c8101cecf00705a",
+        "scene": "flat",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/flat.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--bframes",
+          "0",
+          "--no-weightp"
+        ],
+        "input_sha256": "ede6927752ea9236e90bb8cbbb61b82282bc804b6712bf131c06b7687c905ca5",
+        "intra": "a511fb93499f315e6811a5ad8557cf06ad91e90681ce80fc9dc9c4adbacc3c7c",
+        "mode": "p-only",
+        "ref": "a511fb93499f315e6811a5ad8557cf06ad91e90681ce80fc9dc9c4adbacc3c7c",
+        "scene": "flat",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/flat.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--slices",
+          "2"
+        ],
+        "input_sha256": "ede6927752ea9236e90bb8cbbb61b82282bc804b6712bf131c06b7687c905ca5",
+        "intra": "8d887aeb099ca3962566bca1fd57000f924622a0141d6b7cda3fe281a2d0eb8d",
+        "mode": "sliced",
+        "ref": "8d887aeb099ca3962566bca1fd57000f924622a0141d6b7cda3fe281a2d0eb8d",
+        "scene": "flat",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/flat.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--preset",
+          "fast",
+          "--crf",
+          "28"
+        ],
+        "input_sha256": "ede6927752ea9236e90bb8cbbb61b82282bc804b6712bf131c06b7687c905ca5",
+        "intra": "7bedb639e9908d658646782cc95f74f3d106dfd9fab11fb84e02f220da3f8cc1",
+        "mode": "fast",
+        "ref": "7bedb639e9908d658646782cc95f74f3d106dfd9fab11fb84e02f220da3f8cc1",
+        "scene": "flat",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/flat.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--preset",
+          "slow",
+          "--crf",
+          "18"
+        ],
+        "input_sha256": "ede6927752ea9236e90bb8cbbb61b82282bc804b6712bf131c06b7687c905ca5",
+        "intra": "8b423644d6fdb6937c30b33f77f2048b11db2aae099777f115bc45eb3e78a2a3",
+        "mode": "slow",
+        "ref": "8b423644d6fdb6937c30b33f77f2048b11db2aae099777f115bc45eb3e78a2a3",
+        "scene": "flat",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/flat.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--tune",
+          "zerolatency"
+        ],
+        "input_sha256": "ede6927752ea9236e90bb8cbbb61b82282bc804b6712bf131c06b7687c905ca5",
+        "intra": "86f3f801b0e3d68aa7ddc979cda39b5c304962aca9d0ee68e29854d05229b190",
+        "mode": "low-delay",
+        "ref": "86f3f801b0e3d68aa7ddc979cda39b5c304962aca9d0ee68e29854d05229b190",
+        "scene": "flat",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/flat.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--no-asm"
+        ],
+        "input_sha256": "ede6927752ea9236e90bb8cbbb61b82282bc804b6712bf131c06b7687c905ca5",
+        "intra": "379f6bb9ec252785d3b92945a19f38eb18533d7dc5e8a1eb3c8101cecf00705a",
+        "mode": "no-asm",
+        "ref": "379f6bb9ec252785d3b92945a19f38eb18533d7dc5e8a1eb3c8101cecf00705a",
+        "scene": "flat",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/edges.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16"
+        ],
+        "input_sha256": "0e39ba7a88e8978564b320b210bbd4d17e3728677c631d46e050361e8560cf05",
+        "intra": "c1056fd9f2b6abf496025c29308a33434bdd21b502c5a76bfc8455fa441f0514",
+        "mode": "default",
+        "ref": "c1056fd9f2b6abf496025c29308a33434bdd21b502c5a76bfc8455fa441f0514",
+        "scene": "edges",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/edges.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--hme"
+        ],
+        "input_sha256": "0e39ba7a88e8978564b320b210bbd4d17e3728677c631d46e050361e8560cf05",
+        "intra": "c1056fd9f2b6abf496025c29308a33434bdd21b502c5a76bfc8455fa441f0514",
+        "mode": "hierarchical",
+        "ref": "c1056fd9f2b6abf496025c29308a33434bdd21b502c5a76bfc8455fa441f0514",
+        "scene": "edges",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/edges.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--bframes",
+          "0",
+          "--no-weightp"
+        ],
+        "input_sha256": "0e39ba7a88e8978564b320b210bbd4d17e3728677c631d46e050361e8560cf05",
+        "intra": "43f0a17af5fb65be0e8ff6071c555bc9d8ac499bd599d18bb4f1754863dcca25",
+        "mode": "p-only",
+        "ref": "43f0a17af5fb65be0e8ff6071c555bc9d8ac499bd599d18bb4f1754863dcca25",
+        "scene": "edges",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/edges.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--slices",
+          "2"
+        ],
+        "input_sha256": "0e39ba7a88e8978564b320b210bbd4d17e3728677c631d46e050361e8560cf05",
+        "intra": "d3a7163960b75d2be0ec7c1569dca2e35972d6f2e6b1914f07d70612583a0076",
+        "mode": "sliced",
+        "ref": "d3a7163960b75d2be0ec7c1569dca2e35972d6f2e6b1914f07d70612583a0076",
+        "scene": "edges",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/edges.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--preset",
+          "fast",
+          "--crf",
+          "28"
+        ],
+        "input_sha256": "0e39ba7a88e8978564b320b210bbd4d17e3728677c631d46e050361e8560cf05",
+        "intra": "90e4dfde8fa78099459e4338f8165c1d9fe4f18b511bb94ee014d663e69d3b8d",
+        "mode": "fast",
+        "ref": "90e4dfde8fa78099459e4338f8165c1d9fe4f18b511bb94ee014d663e69d3b8d",
+        "scene": "edges",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/edges.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--preset",
+          "slow",
+          "--crf",
+          "18"
+        ],
+        "input_sha256": "0e39ba7a88e8978564b320b210bbd4d17e3728677c631d46e050361e8560cf05",
+        "intra": "bcdaaad2c567b03c3e07daf4e00bbdb9b6646395f182d992611a7db77df0f0b6",
+        "mode": "slow",
+        "ref": "bcdaaad2c567b03c3e07daf4e00bbdb9b6646395f182d992611a7db77df0f0b6",
+        "scene": "edges",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/edges.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--tune",
+          "zerolatency"
+        ],
+        "input_sha256": "0e39ba7a88e8978564b320b210bbd4d17e3728677c631d46e050361e8560cf05",
+        "intra": "00f6ea8ad636263d9c2e6d0fa3b0b942d211160db183c6d394a6c139263fd233",
+        "mode": "low-delay",
+        "ref": "00f6ea8ad636263d9c2e6d0fa3b0b942d211160db183c6d394a6c139263fd233",
+        "scene": "edges",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/edges.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--no-asm"
+        ],
+        "input_sha256": "0e39ba7a88e8978564b320b210bbd4d17e3728677c631d46e050361e8560cf05",
+        "intra": "c1056fd9f2b6abf496025c29308a33434bdd21b502c5a76bfc8455fa441f0514",
+        "mode": "no-asm",
+        "ref": "c1056fd9f2b6abf496025c29308a33434bdd21b502c5a76bfc8455fa441f0514",
+        "scene": "edges",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/cuts.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16"
+        ],
+        "input_sha256": "f9baab92578e1a6deeb8ba8af494cf2a13629885876298738db2c8a628008ea6",
+        "intra": "094412a1040febe1abe1a1d5ecdcb733c82fd3d448debcb20f5562d8b1fd6585",
+        "mode": "default",
+        "ref": "094412a1040febe1abe1a1d5ecdcb733c82fd3d448debcb20f5562d8b1fd6585",
+        "scene": "cuts",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/cuts.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--hme"
+        ],
+        "input_sha256": "f9baab92578e1a6deeb8ba8af494cf2a13629885876298738db2c8a628008ea6",
+        "intra": "094412a1040febe1abe1a1d5ecdcb733c82fd3d448debcb20f5562d8b1fd6585",
+        "mode": "hierarchical",
+        "ref": "094412a1040febe1abe1a1d5ecdcb733c82fd3d448debcb20f5562d8b1fd6585",
+        "scene": "cuts",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/cuts.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--bframes",
+          "0",
+          "--no-weightp"
+        ],
+        "input_sha256": "f9baab92578e1a6deeb8ba8af494cf2a13629885876298738db2c8a628008ea6",
+        "intra": "03a70ec135022274a672692d831bfc595a60b4c2bae1f5f97d3dd60f2ea4e1aa",
+        "mode": "p-only",
+        "ref": "03a70ec135022274a672692d831bfc595a60b4c2bae1f5f97d3dd60f2ea4e1aa",
+        "scene": "cuts",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/cuts.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--slices",
+          "2"
+        ],
+        "input_sha256": "f9baab92578e1a6deeb8ba8af494cf2a13629885876298738db2c8a628008ea6",
+        "intra": "b0b7ed139d48674f25da67cf372a2e7379deb2f4afd90bc0077b6703a2985f75",
+        "mode": "sliced",
+        "ref": "b0b7ed139d48674f25da67cf372a2e7379deb2f4afd90bc0077b6703a2985f75",
+        "scene": "cuts",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/cuts.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--preset",
+          "fast",
+          "--crf",
+          "28"
+        ],
+        "input_sha256": "f9baab92578e1a6deeb8ba8af494cf2a13629885876298738db2c8a628008ea6",
+        "intra": "1decbed350a51b5df0f185d19c34500ed1b6ab18f169a8d28c1e64c1f5d788e1",
+        "mode": "fast",
+        "ref": "1decbed350a51b5df0f185d19c34500ed1b6ab18f169a8d28c1e64c1f5d788e1",
+        "scene": "cuts",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/cuts.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--preset",
+          "slow",
+          "--crf",
+          "18"
+        ],
+        "input_sha256": "f9baab92578e1a6deeb8ba8af494cf2a13629885876298738db2c8a628008ea6",
+        "intra": "88f08d94056ce3917fdad1ba0b170efda17b55741c508d7e51b2a5f5ef4d9fbc",
+        "mode": "slow",
+        "ref": "88f08d94056ce3917fdad1ba0b170efda17b55741c508d7e51b2a5f5ef4d9fbc",
+        "scene": "cuts",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/cuts.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--tune",
+          "zerolatency"
+        ],
+        "input_sha256": "f9baab92578e1a6deeb8ba8af494cf2a13629885876298738db2c8a628008ea6",
+        "intra": "abb987662fe5cb76f547b6b4d6147487d9d7c449cfb75df89df7507d858e69de",
+        "mode": "low-delay",
+        "ref": "abb987662fe5cb76f547b6b4d6147487d9d7c449cfb75df89df7507d858e69de",
+        "scene": "cuts",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/cuts.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--no-asm"
+        ],
+        "input_sha256": "f9baab92578e1a6deeb8ba8af494cf2a13629885876298738db2c8a628008ea6",
+        "intra": "094412a1040febe1abe1a1d5ecdcb733c82fd3d448debcb20f5562d8b1fd6585",
+        "mode": "no-asm",
+        "ref": "094412a1040febe1abe1a1d5ecdcb733c82fd3d448debcb20f5562d8b1fd6585",
+        "scene": "cuts",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/noise.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16"
+        ],
+        "input_sha256": "00ae032919dcf3d6c8c03a2a97edbd528d892c937808ef16cb34a27e3a5e0f46",
+        "intra": "f1d65c2ea289178f1c04239022fd405f932c2f5b274b0b078e3a97feb6d25175",
+        "mode": "default",
+        "ref": "f1d65c2ea289178f1c04239022fd405f932c2f5b274b0b078e3a97feb6d25175",
+        "scene": "noise",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/noise.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--hme"
+        ],
+        "input_sha256": "00ae032919dcf3d6c8c03a2a97edbd528d892c937808ef16cb34a27e3a5e0f46",
+        "intra": "f1d65c2ea289178f1c04239022fd405f932c2f5b274b0b078e3a97feb6d25175",
+        "mode": "hierarchical",
+        "ref": "f1d65c2ea289178f1c04239022fd405f932c2f5b274b0b078e3a97feb6d25175",
+        "scene": "noise",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/noise.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--bframes",
+          "0",
+          "--no-weightp"
+        ],
+        "input_sha256": "00ae032919dcf3d6c8c03a2a97edbd528d892c937808ef16cb34a27e3a5e0f46",
+        "intra": "3e70b4fe2fe8518295c9b6f1d9f06f82388adbea11d5d9c2209680c00c93e1cc",
+        "mode": "p-only",
+        "ref": "3e70b4fe2fe8518295c9b6f1d9f06f82388adbea11d5d9c2209680c00c93e1cc",
+        "scene": "noise",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/noise.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--slices",
+          "2"
+        ],
+        "input_sha256": "00ae032919dcf3d6c8c03a2a97edbd528d892c937808ef16cb34a27e3a5e0f46",
+        "intra": "3b9fd01061fa1277bb70553bdc2caa783639ab1b24a58d828ef03b6bd314dea3",
+        "mode": "sliced",
+        "ref": "3b9fd01061fa1277bb70553bdc2caa783639ab1b24a58d828ef03b6bd314dea3",
+        "scene": "noise",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/noise.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--preset",
+          "fast",
+          "--crf",
+          "28"
+        ],
+        "input_sha256": "00ae032919dcf3d6c8c03a2a97edbd528d892c937808ef16cb34a27e3a5e0f46",
+        "intra": "7afa610c763c9f5f4da996e52dc2a7aa95e4170a1b728fa8fea36a29ee53f242",
+        "mode": "fast",
+        "ref": "7afa610c763c9f5f4da996e52dc2a7aa95e4170a1b728fa8fea36a29ee53f242",
+        "scene": "noise",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/noise.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--preset",
+          "slow",
+          "--crf",
+          "18"
+        ],
+        "input_sha256": "00ae032919dcf3d6c8c03a2a97edbd528d892c937808ef16cb34a27e3a5e0f46",
+        "intra": "a4cbf6c2070690fb1b0aee47a67865aad263ad65e5a283bc3210178d6a921dea",
+        "mode": "slow",
+        "ref": "a4cbf6c2070690fb1b0aee47a67865aad263ad65e5a283bc3210178d6a921dea",
+        "scene": "noise",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/noise.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--tune",
+          "zerolatency"
+        ],
+        "input_sha256": "00ae032919dcf3d6c8c03a2a97edbd528d892c937808ef16cb34a27e3a5e0f46",
+        "intra": "fa1f71a4cb19f3af1b49932f4e294ec903e6e38caa0966f7b0ab8032ce4a2b0e",
+        "mode": "low-delay",
+        "ref": "fa1f71a4cb19f3af1b49932f4e294ec903e6e38caa0966f7b0ab8032ce4a2b0e",
+        "scene": "noise",
+        "status": "identical"
+      },
+      {
+        "args": [
+          "--input",
+          "runs/intra-stress/noise.yuv",
+          "--input-depth",
+          "10",
+          "--input-res",
+          "320x192",
+          "--fps",
+          "25",
+          "--frames",
+          "32",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--no-info",
+          "--no-progress",
+          "--keyint",
+          "16",
+          "--no-asm"
+        ],
+        "input_sha256": "00ae032919dcf3d6c8c03a2a97edbd528d892c937808ef16cb34a27e3a5e0f46",
+        "intra": "f1d65c2ea289178f1c04239022fd405f932c2f5b274b0b078e3a97feb6d25175",
+        "mode": "no-asm",
+        "ref": "f1d65c2ea289178f1c04239022fd405f932c2f5b274b0b078e3a97feb6d25175",
+        "scene": "noise",
+        "status": "identical"
+      }
+    ],
+    "ffmpeg": "6d175a4743ca50256e89a8cdd731100f9cee33bd79aeea46894d209410dc6617",
+    "script": "18be9d9d04f2d1aa801425f2fd1af065ffb925f37aee70f56d2c2a155ae76368",
+    "status": "identical"
+  },
+  "testbench": {
+    "intra": {
+      "log": "f0cc607d36775a9c0a7bdef1a69ea0a955c359dc82ed7f8cec4ecc1d3ed47e72",
+      "program": "8deb22813e58ab9e415e4fc9e39904ccb2e3cb42d21486049f28af68cc830cdb",
+      "status": "passed"
+    },
+    "ref": {
+      "log": "079bc0a251c4cb270ea49693000e1586e97c4ad5bc90f2b5043a91efcaa6c836",
+      "program": "28418d56c7bd4a6072323dfec13d0d91015cfe1678f479b1a96a9b4d9000e3e3",
+      "status": "passed"
+    }
+  },
+  "trials": {
+    "editor": {
+      "check": {
+        "ffmpeg": "6d175a4743ca50256e89a8cdd731100f9cee33bd79aeea46894d209410dc6617",
+        "frame_digest": "97e8e83a206a887285b45c3a8ccb81b64317d84ac23641c20f521eafe9852953",
+        "frames": 100,
+        "reader": "3989aeec02c9e4e255933f6e248a209f8d6e72f3b05ebfa7c3ca34bf9a723c91",
+        "results_sha256": "92a99f1e3751471686ae7b52af0028ec94965ddb04fa8f93c8fa914b2476fe89",
+        "summary": {
+          "cpu": {
+            "median": 1.8181476361233961,
+            "range": [
+              1.2084184322656122,
+              4.318427936899116
+            ],
+            "wins": 8
+          },
+          "wall": {
+            "median": 1.7530106669499057,
+            "range": [
+              0.39315813662138543,
+              3.4431203185099735
+            ],
+            "wins": 8
+          }
+        }
+      },
+      "input": {
+        "args": [
+          "-v",
+          "error",
+          "-nostdin",
+          "-filter_complex_threads",
+          "1",
+          "-f",
+          "rawvideo",
+          "-s",
+          "1920x1080",
+          "-pix_fmt",
+          "yuv420p10le",
+          "-framerate",
+          "50",
+          "-i",
+          "fixtures/river.yuv",
+          "-filter_complex",
+          "color=c=0x171E29:s=1920x1080:r=50,drawbox=x=1140:y=0:w=780:h=1080:c=0x242F3D:t=fill,drawtext=fontfile=/System/Library/Fonts/Menlo.ttc:textfile=inputs/speed.txt:expansion=none:fontcolor=0xE0EDF4:fontsize=18:line_spacing=7:x=25:y='25-27*floor(n/6)',drawbox=x=1140:y=0:w=780:h=1080:c=0x242F3D:t=fill,drawtext=fontfile=/System/Library/Fonts/Menlo.ttc:textfile=inputs/build.txt:expansion=none:fontcolor=0x99EED2:fontsize=16:line_spacing=5:x=1160:y=25,drawbox=x=1140:y=600:w=780:h=480:c=0x151D27:t=fill[bg];[0:v]scale=736:414[v];[bg][v]overlay=1162:632:format=yuv420p10,format=yuv420p10le",
+          "-frames:v",
+          "100",
+          "-f",
+          "rawvideo",
+          "fixtures/editor.yuv"
+        ],
+        "build": "074bf6ee5bceb916067350a7ad468c409459ebb416579809f656cf2290897444",
+        "code": "ef7cb1603594c650d614b0ff7cce93bcf1adf70c294fa640a323dd60350eb325",
+        "ffmpeg": "6d175a4743ca50256e89a8cdd731100f9cee33bd79aeea46894d209410dc6617",
+        "font": "f2d400484a6aace67980730ec0a9ef24ce9e535a2604f118e6fdc2510021b85f",
+        "river": "f45c7fa43bcd782d24ba9e55550dec5d8a2222a79d3f4fa20ea8565f3c48146c",
+        "sha256": "96ed5a892fa12538d921402e7c1d8064ce0bc59cba9da456df95b0242302aba9"
+      },
+      "record": {
+        "binaries": {
+          "intra": "f1eeebe60f6afb4d09112cc824bd948f3443f94ddc5f91e6b4ae76cc7b002475",
+          "ref": "e862be0d00bb795f808f2c0ae918cb5c8aa40d047bab0c3f73ae733aec0ee5e7"
+        },
+        "clip": "editor",
+        "count": 100,
+        "cpu": {
+          "median": 1.8181476361233961,
+          "paired_reduction_pct": [
+            1.2660431813261375,
+            1.785018874765787,
+            2.7710030817814424,
+            2.732582922756377,
+            1.2084184322656122,
+            4.318427936899116,
+            1.4320308857966202,
+            1.8512763974810054
+          ],
+          "patched": 4.80077,
+          "stock": 4.894142
+        },
+        "crf": 22,
+        "end": "2026-12-14T07:38:11.415509+00:00",
+        "flags": [
+          "--input-depth",
+          "10",
+          "--input-res",
+          "1920x1080",
+          "--fps",
+          "50",
+          "--preset",
+          "medium",
+          "--profile",
+          "main10",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--keyint",
+          "100",
+          "--min-keyint",
+          "100",
+          "--no-open-gop",
+          "--no-scenecut",
+          "--vbv-maxrate",
+          "20000",
+          "--vbv-bufsize",
+          "20000",
+          "--level-idc",
+          "4.1",
+          "--no-high-tier",
+          "--hrd",
+          "--colorprim",
+          "bt709",
+          "--transfer",
+          "bt709",
+          "--colormatrix",
+          "bt709",
+          "--range",
+          "limited",
+          "--no-info",
+          "--no-progress"
+        ],
+        "observations": [
+          {
+            "bytes": 876328,
+            "cpu": 4.7369889999999995,
+            "name": "intra",
+            "pair": 0,
+            "sha256": "447a9e5d23e6064d57725ff2ec55f4dafdb2c255a951b809888891a6c027da00",
+            "wall": 1.747019833,
+            "warmup": true
+          },
+          {
+            "bytes": 876328,
+            "cpu": 4.799919,
+            "name": "ref",
+            "pair": 0,
+            "sha256": "447a9e5d23e6064d57725ff2ec55f4dafdb2c255a951b809888891a6c027da00",
+            "wall": 1.7725845420000002,
+            "warmup": true
+          },
+          {
+            "bytes": 876328,
+            "cpu": 4.835933,
+            "name": "ref",
+            "pair": 1,
+            "sha256": "447a9e5d23e6064d57725ff2ec55f4dafdb2c255a951b809888891a6c027da00",
+            "wall": 1.7841647909999998,
+            "warmup": false
+          },
+          {
+            "bytes": 876328,
+            "cpu": 4.7747079999999995,
+            "name": "intra",
+            "pair": 1,
+            "sha256": "447a9e5d23e6064d57725ff2ec55f4dafdb2c255a951b809888891a6c027da00",
+            "wall": 1.770724917,
+            "warmup": false
+          },
+          {
+            "bytes": 876328,
+            "cpu": 4.756526,
+            "name": "intra",
+            "pair": 2,
+            "sha256": "447a9e5d23e6064d57725ff2ec55f4dafdb2c255a951b809888891a6c027da00",
+            "wall": 1.7568407500000003,
+            "warmup": false
+          },
+          {
+            "bytes": 876328,
+            "cpu": 4.842974,
+            "name": "ref",
+            "pair": 2,
+            "sha256": "447a9e5d23e6064d57725ff2ec55f4dafdb2c255a951b809888891a6c027da00",
+            "wall": 1.784764333,
+            "warmup": false
+          },
+          {
+            "bytes": 876328,
+            "cpu": 4.884188,
+            "name": "ref",
+            "pair": 3,
+            "sha256": "447a9e5d23e6064d57725ff2ec55f4dafdb2c255a951b809888891a6c027da00",
+            "wall": 1.800240875,
+            "warmup": false
+          },
+          {
+            "bytes": 876328,
+            "cpu": 4.7488470000000005,
+            "name": "intra",
+            "pair": 3,
+            "sha256": "447a9e5d23e6064d57725ff2ec55f4dafdb2c255a951b809888891a6c027da00",
+            "wall": 1.7505823330000005,
+            "warmup": false
+          },
+          {
+            "bytes": 876328,
+            "cpu": 4.725647,
+            "name": "intra",
+            "pair": 4,
+            "sha256": "447a9e5d23e6064d57725ff2ec55f4dafdb2c255a951b809888891a6c027da00",
+            "wall": 1.744616292,
+            "warmup": false
+          },
+          {
+            "bytes": 876328,
+            "cpu": 4.858407000000001,
+            "name": "ref",
+            "pair": 4,
+            "sha256": "447a9e5d23e6064d57725ff2ec55f4dafdb2c255a951b809888891a6c027da00",
+            "wall": 1.7897162910000013,
+            "warmup": false
+          },
+          {
+            "bytes": 876328,
+            "cpu": 4.904096,
+            "name": "ref",
+            "pair": 5,
+            "sha256": "447a9e5d23e6064d57725ff2ec55f4dafdb2c255a951b809888891a6c027da00",
+            "wall": 1.806286042,
+            "warmup": false
+          },
+          {
+            "bytes": 876328,
+            "cpu": 4.844834,
+            "name": "intra",
+            "pair": 5,
+            "sha256": "447a9e5d23e6064d57725ff2ec55f4dafdb2c255a951b809888891a6c027da00",
+            "wall": 1.777105166000002,
+            "warmup": false
+          },
+          {
+            "bytes": 876328,
+            "cpu": 4.826832,
+            "name": "intra",
+            "pair": 6,
+            "sha256": "447a9e5d23e6064d57725ff2ec55f4dafdb2c255a951b809888891a6c027da00",
+            "wall": 1.7885954999999996,
+            "warmup": false
+          },
+          {
+            "bytes": 876328,
+            "cpu": 5.044683,
+            "name": "ref",
+            "pair": 6,
+            "sha256": "447a9e5d23e6064d57725ff2ec55f4dafdb2c255a951b809888891a6c027da00",
+            "wall": 1.8523749999999986,
+            "warmup": false
+          },
+          {
+            "bytes": 876328,
+            "cpu": 5.004501,
+            "name": "ref",
+            "pair": 7,
+            "sha256": "447a9e5d23e6064d57725ff2ec55f4dafdb2c255a951b809888891a6c027da00",
+            "wall": 1.8342810000000007,
+            "warmup": false
+          },
+          {
+            "bytes": 876328,
+            "cpu": 4.932835,
+            "name": "intra",
+            "pair": 7,
+            "sha256": "447a9e5d23e6064d57725ff2ec55f4dafdb2c255a951b809888891a6c027da00",
+            "wall": 1.8270693750000007,
+            "warmup": false
+          },
+          {
+            "bytes": 876328,
+            "cpu": 4.946201,
+            "name": "intra",
+            "pair": 8,
+            "sha256": "447a9e5d23e6064d57725ff2ec55f4dafdb2c255a951b809888891a6c027da00",
+            "wall": 1.8158939170000004,
+            "warmup": false
+          },
+          {
+            "bytes": 876328,
+            "cpu": 5.039496,
+            "name": "ref",
+            "pair": 8,
+            "sha256": "447a9e5d23e6064d57725ff2ec55f4dafdb2c255a951b809888891a6c027da00",
+            "wall": 1.8508849590000018,
+            "warmup": false
+          }
+        ],
+        "preset": "medium",
+        "ranking_eligible": false,
+        "reps": 8,
+        "script": "728da178cf3d6676975874dd20657f6c7fd8e4ae7b74f87490f99f6081dcbed3",
+        "start": "2026-12-14T07:37:39.143131+00:00",
+        "status": "identical",
+        "suite": "96ed5a892fa12538d921402e7c1d8064ce0bc59cba9da456df95b0242302aba9",
+        "variant": "intra",
+        "wall": {
+          "median": 1.7530106669499057,
+          "paired_reduction_pct": [
+            0.7532865836045954,
+            1.5645529487393506,
+            2.758438756146986,
+            2.519952420771776,
+            1.6155179922493157,
+            3.4431203185099735,
+            0.39315813662138543,
+            1.8905033416504957
+          ],
+          "patched": 1.773915041500001,
+          "stock": 1.8032634585
+        }
+      }
+    },
+    "moving": {
+      "check": {
+        "ffmpeg": "6d175a4743ca50256e89a8cdd731100f9cee33bd79aeea46894d209410dc6617",
+        "frame_digest": "3a349e178e6cba1914df7f1fd98f84ee82ecddaca7cf814402d866fed53e6cd9",
+        "frames": 60,
+        "reader": "3989aeec02c9e4e255933f6e248a209f8d6e72f3b05ebfa7c3ca34bf9a723c91",
+        "results_sha256": "906b740ec535859b12f9cce26e1c6cb1106948c03bd94b4c78a9940040434040",
+        "summary": {
+          "cpu": {
+            "median": 1.6019449023548016,
+            "range": [
+              0.677322989174689,
+              2.6043378620437707
+            ],
+            "wins": 4
+          },
+          "wall": {
+            "median": 0.9979235116800544,
+            "range": [
+              -0.11212930460022807,
+              2.0141611049249275
+            ],
+            "wins": 3
+          }
+        }
+      },
+      "input": {
+        "args": [
+          "-v",
+          "error",
+          "-nostdin",
+          "-filter_threads",
+          "1",
+          "-f",
+          "lavfi",
+          "-i",
+          "testsrc2=s=1920x1080:r=50,format=yuv420p10le",
+          "-frames:v",
+          "100",
+          "-f",
+          "rawvideo",
+          "fixtures/moving.yuv"
+        ],
+        "ffmpeg": "6d175a4743ca50256e89a8cdd731100f9cee33bd79aeea46894d209410dc6617",
+        "graph": "testsrc2=s=1920x1080:r=50",
+        "sha256": "7686f3e4a8669eccb41092b545fff50580b37963895c6c8243a171c8c36fffb9"
+      },
+      "record": {
+        "binaries": {
+          "intra": "f1eeebe60f6afb4d09112cc824bd948f3443f94ddc5f91e6b4ae76cc7b002475",
+          "ref": "e862be0d00bb795f808f2c0ae918cb5c8aa40d047bab0c3f73ae733aec0ee5e7"
+        },
+        "clip": "moving",
+        "count": 60,
+        "cpu": {
+          "median": 1.6019449023548016,
+          "paired_reduction_pct": [
+            0.677322989174689,
+            1.0950625028993355,
+            2.6043378620437707,
+            2.1088273018102677
+          ],
+          "patched": 4.914638500000001,
+          "stock": 5.008604500000001
+        },
+        "crf": 22,
+        "end": "2026-12-14T07:38:48.542517+00:00",
+        "flags": [
+          "--input-depth",
+          "10",
+          "--input-res",
+          "1920x1080",
+          "--fps",
+          "50",
+          "--preset",
+          "medium",
+          "--profile",
+          "main10",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--keyint",
+          "100",
+          "--min-keyint",
+          "100",
+          "--no-open-gop",
+          "--no-scenecut",
+          "--vbv-maxrate",
+          "20000",
+          "--vbv-bufsize",
+          "20000",
+          "--level-idc",
+          "4.1",
+          "--no-high-tier",
+          "--hrd",
+          "--colorprim",
+          "bt709",
+          "--transfer",
+          "bt709",
+          "--colormatrix",
+          "bt709",
+          "--range",
+          "limited",
+          "--no-info",
+          "--no-progress"
+        ],
+        "observations": [
+          {
+            "bytes": 1880856,
+            "cpu": 4.845593999999999,
+            "name": "intra",
+            "pair": 0,
+            "sha256": "2eeb01676c2ad5556d0cf6f59d0a4875e42e88c47c6e4b5961726c645bf4b10b",
+            "wall": 1.9153478329999998,
+            "warmup": true
+          },
+          {
+            "bytes": 1880856,
+            "cpu": 4.966418,
+            "name": "ref",
+            "pair": 0,
+            "sha256": "2eeb01676c2ad5556d0cf6f59d0a4875e42e88c47c6e4b5961726c645bf4b10b",
+            "wall": 1.9596264170000004,
+            "warmup": true
+          },
+          {
+            "bytes": 1880856,
+            "cpu": 4.958934,
+            "name": "ref",
+            "pair": 1,
+            "sha256": "2eeb01676c2ad5556d0cf6f59d0a4875e42e88c47c6e4b5961726c645bf4b10b",
+            "wall": 1.9504642499999996,
+            "warmup": false
+          },
+          {
+            "bytes": 1880856,
+            "cpu": 4.925346,
+            "name": "intra",
+            "pair": 1,
+            "sha256": "2eeb01676c2ad5556d0cf6f59d0a4875e42e88c47c6e4b5961726c645bf4b10b",
+            "wall": 1.9526512920000005,
+            "warmup": false
+          },
+          {
+            "bytes": 1880856,
+            "cpu": 4.967725,
+            "name": "intra",
+            "pair": 2,
+            "sha256": "2eeb01676c2ad5556d0cf6f59d0a4875e42e88c47c6e4b5961726c645bf4b10b",
+            "wall": 1.9656260410000002,
+            "warmup": false
+          },
+          {
+            "bytes": 1880856,
+            "cpu": 5.022727000000001,
+            "name": "ref",
+            "pair": 2,
+            "sha256": "2eeb01676c2ad5556d0cf6f59d0a4875e42e88c47c6e4b5961726c645bf4b10b",
+            "wall": 1.9706948339999997,
+            "warmup": false
+          },
+          {
+            "bytes": 1880856,
+            "cpu": 5.035061,
+            "name": "ref",
+            "pair": 3,
+            "sha256": "2eeb01676c2ad5556d0cf6f59d0a4875e42e88c47c6e4b5961726c645bf4b10b",
+            "wall": 1.9726450829999997,
+            "warmup": false
+          },
+          {
+            "bytes": 1880856,
+            "cpu": 4.903931,
+            "name": "intra",
+            "pair": 3,
+            "sha256": "2eeb01676c2ad5556d0cf6f59d0a4875e42e88c47c6e4b5961726c645bf4b10b",
+            "wall": 1.9329128329999996,
+            "warmup": false
+          },
+          {
+            "bytes": 1880856,
+            "cpu": 4.889157,
+            "name": "intra",
+            "pair": 4,
+            "sha256": "2eeb01676c2ad5556d0cf6f59d0a4875e42e88c47c6e4b5961726c645bf4b10b",
+            "wall": 1.9341090829999992,
+            "warmup": false
+          },
+          {
+            "bytes": 1880856,
+            "cpu": 4.994482,
+            "name": "ref",
+            "pair": 4,
+            "sha256": "2eeb01676c2ad5556d0cf6f59d0a4875e42e88c47c6e4b5961726c645bf4b10b",
+            "wall": 1.9683312499999985,
+            "warmup": false
+          }
+        ],
+        "preset": "medium",
+        "ranking_eligible": false,
+        "reps": 4,
+        "script": "728da178cf3d6676975874dd20657f6c7fd8e4ae7b74f87490f99f6081dcbed3",
+        "start": "2026-12-14T07:38:29.000775+00:00",
+        "status": "identical",
+        "suite": "7686f3e4a8669eccb41092b545fff50580b37963895c6c8243a171c8c36fffb9",
+        "variant": "intra",
+        "wall": {
+          "median": 0.9979235116800544,
+          "paired_reduction_pct": [
+            -0.11212930460022807,
+            0.25720841768845926,
+            2.0141611049249275,
+            1.7386386056716496
+          ],
+          "patched": 1.9433801874999999,
+          "stock": 1.969513041999999
+        }
+      }
+    },
+    "panel": {
+      "check": {
+        "ffmpeg": "6d175a4743ca50256e89a8cdd731100f9cee33bd79aeea46894d209410dc6617",
+        "frame_digest": "bc7981d91939d4a9102410703add8cbb40c6cc80fcddc216b6463f0719e8c85e",
+        "frames": 100,
+        "reader": "3989aeec02c9e4e255933f6e248a209f8d6e72f3b05ebfa7c3ca34bf9a723c91",
+        "results_sha256": "b7c3204355605526967bbb294d99c188be3d7e59b89f9d1d7d0afc17da2e17a6",
+        "summary": {
+          "cpu": {
+            "median": 2.638591404060131,
+            "range": [
+              -13.682702120750555,
+              3.6522084824137546
+            ],
+            "wins": 7
+          },
+          "wall": {
+            "median": 1.4604255409125966,
+            "range": [
+              -27.645392888146937,
+              4.484033245626007
+            ],
+            "wins": 7
+          }
+        }
+      },
+      "input": {
+        "args": [
+          "-v",
+          "error",
+          "-nostdin",
+          "-filter_threads",
+          "1",
+          "-f",
+          "lavfi",
+          "-i",
+          "smptebars=s=1920x1080:r=50,drawgrid=w=80:h=40:t=2:c=gray[bg];testsrc2=s=640x360:r=50[v];[bg][v]overlay=160:120,format=yuv420p10le",
+          "-frames:v",
+          "100",
+          "-f",
+          "rawvideo",
+          "fixtures/panel.yuv"
+        ],
+        "ffmpeg": "6d175a4743ca50256e89a8cdd731100f9cee33bd79aeea46894d209410dc6617",
+        "graph": "smptebars=s=1920x1080:r=50,drawgrid=w=80:h=40:t=2:c=gray[bg];testsrc2=s=640x360:r=50[v];[bg][v]overlay=160:120",
+        "sha256": "24652961977bce97c2bf9805e2340ce9b5e16ecbcaa26e78af5d9b4a9f141c00"
+      },
+      "record": {
+        "binaries": {
+          "intra": "f1eeebe60f6afb4d09112cc824bd948f3443f94ddc5f91e6b4ae76cc7b002475",
+          "ref": "e862be0d00bb795f808f2c0ae918cb5c8aa40d047bab0c3f73ae733aec0ee5e7"
+        },
+        "clip": "panel",
+        "count": 100,
+        "cpu": {
+          "median": 2.638591404060131,
+          "paired_reduction_pct": [
+            0.7330973218357961,
+            -13.682702120750555,
+            2.559053044270021,
+            3.5648393706382064,
+            3.6522084824137546,
+            2.718129763850241,
+            3.162294885137662,
+            2.344669292680235
+          ],
+          "patched": 3.8923885,
+          "stock": 4.014535
+        },
+        "crf": 22,
+        "end": "2026-12-14T07:37:38.802341+00:00",
+        "flags": [
+          "--input-depth",
+          "10",
+          "--input-res",
+          "1920x1080",
+          "--fps",
+          "50",
+          "--preset",
+          "medium",
+          "--profile",
+          "main10",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--keyint",
+          "100",
+          "--min-keyint",
+          "100",
+          "--no-open-gop",
+          "--no-scenecut",
+          "--vbv-maxrate",
+          "20000",
+          "--vbv-bufsize",
+          "20000",
+          "--level-idc",
+          "4.1",
+          "--no-high-tier",
+          "--hrd",
+          "--colorprim",
+          "bt709",
+          "--transfer",
+          "bt709",
+          "--colormatrix",
+          "bt709",
+          "--range",
+          "limited",
+          "--no-info",
+          "--no-progress"
+        ],
+        "observations": [
+          {
+            "bytes": 330474,
+            "cpu": 3.908238,
+            "name": "intra",
+            "pair": 0,
+            "sha256": "34759e431db1bd9f35b97184d2bf99210fbbc338790d2ff2d9f2a66214dfa660",
+            "wall": 1.481399583,
+            "warmup": true
+          },
+          {
+            "bytes": 330474,
+            "cpu": 4.184334,
+            "name": "ref",
+            "pair": 0,
+            "sha256": "34759e431db1bd9f35b97184d2bf99210fbbc338790d2ff2d9f2a66214dfa660",
+            "wall": 1.620106542,
+            "warmup": true
+          },
+          {
+            "bytes": 330474,
+            "cpu": 5.226864,
+            "name": "ref",
+            "pair": 1,
+            "sha256": "34759e431db1bd9f35b97184d2bf99210fbbc338790d2ff2d9f2a66214dfa660",
+            "wall": 2.4973712919999995,
+            "warmup": false
+          },
+          {
+            "bytes": 330474,
+            "cpu": 5.1885460000000005,
+            "name": "intra",
+            "pair": 1,
+            "sha256": "34759e431db1bd9f35b97184d2bf99210fbbc338790d2ff2d9f2a66214dfa660",
+            "wall": 2.385388333,
+            "warmup": false
+          },
+          {
+            "bytes": 330474,
+            "cpu": 4.705227,
+            "name": "intra",
+            "pair": 2,
+            "sha256": "34759e431db1bd9f35b97184d2bf99210fbbc338790d2ff2d9f2a66214dfa660",
+            "wall": 2.0972755000000003,
+            "warmup": false
+          },
+          {
+            "bytes": 330474,
+            "cpu": 4.138912,
+            "name": "ref",
+            "pair": 2,
+            "sha256": "34759e431db1bd9f35b97184d2bf99210fbbc338790d2ff2d9f2a66214dfa660",
+            "wall": 1.6430483330000012,
+            "warmup": false
+          },
+          {
+            "bytes": 330474,
+            "cpu": 3.9866699999999997,
+            "name": "ref",
+            "pair": 3,
+            "sha256": "34759e431db1bd9f35b97184d2bf99210fbbc338790d2ff2d9f2a66214dfa660",
+            "wall": 1.490931999999999,
+            "warmup": false
+          },
+          {
+            "bytes": 330474,
+            "cpu": 3.884649,
+            "name": "intra",
+            "pair": 3,
+            "sha256": "34759e431db1bd9f35b97184d2bf99210fbbc338790d2ff2d9f2a66214dfa660",
+            "wall": 1.4813560830000014,
+            "warmup": false
+          },
+          {
+            "bytes": 330474,
+            "cpu": 3.876273,
+            "name": "intra",
+            "pair": 4,
+            "sha256": "34759e431db1bd9f35b97184d2bf99210fbbc338790d2ff2d9f2a66214dfa660",
+            "wall": 1.4775476670000014,
+            "warmup": false
+          },
+          {
+            "bytes": 330474,
+            "cpu": 4.019564,
+            "name": "ref",
+            "pair": 4,
+            "sha256": "34759e431db1bd9f35b97184d2bf99210fbbc338790d2ff2d9f2a66214dfa660",
+            "wall": 1.5076342080000025,
+            "warmup": false
+          },
+          {
+            "bytes": 330474,
+            "cpu": 4.0146120000000005,
+            "name": "ref",
+            "pair": 5,
+            "sha256": "34759e431db1bd9f35b97184d2bf99210fbbc338790d2ff2d9f2a66214dfa660",
+            "wall": 1.5194786669999978,
+            "warmup": false
+          },
+          {
+            "bytes": 330474,
+            "cpu": 3.86799,
+            "name": "intra",
+            "pair": 5,
+            "sha256": "34759e431db1bd9f35b97184d2bf99210fbbc338790d2ff2d9f2a66214dfa660",
+            "wall": 1.4799743750000012,
+            "warmup": false
+          },
+          {
+            "bytes": 330474,
+            "cpu": 3.899106,
+            "name": "intra",
+            "pair": 6,
+            "sha256": "34759e431db1bd9f35b97184d2bf99210fbbc338790d2ff2d9f2a66214dfa660",
+            "wall": 1.4931807500000005,
+            "warmup": false
+          },
+          {
+            "bytes": 330474,
+            "cpu": 4.00805,
+            "name": "ref",
+            "pair": 6,
+            "sha256": "34759e431db1bd9f35b97184d2bf99210fbbc338790d2ff2d9f2a66214dfa660",
+            "wall": 1.5071252500000014,
+            "warmup": false
+          },
+          {
+            "bytes": 330474,
+            "cpu": 4.014457999999999,
+            "name": "ref",
+            "pair": 7,
+            "sha256": "34759e431db1bd9f35b97184d2bf99210fbbc338790d2ff2d9f2a66214dfa660",
+            "wall": 1.5087927090000015,
+            "warmup": false
+          },
+          {
+            "bytes": 330474,
+            "cpu": 3.8875089999999997,
+            "name": "intra",
+            "pair": 7,
+            "sha256": "34759e431db1bd9f35b97184d2bf99210fbbc338790d2ff2d9f2a66214dfa660",
+            "wall": 1.4763966249999996,
+            "warmup": false
+          },
+          {
+            "bytes": 330474,
+            "cpu": 3.897268,
+            "name": "intra",
+            "pair": 8,
+            "sha256": "34759e431db1bd9f35b97184d2bf99210fbbc338790d2ff2d9f2a66214dfa660",
+            "wall": 1.4870577079999983,
+            "warmup": false
+          },
+          {
+            "bytes": 330474,
+            "cpu": 3.99084,
+            "name": "ref",
+            "pair": 8,
+            "sha256": "34759e431db1bd9f35b97184d2bf99210fbbc338790d2ff2d9f2a66214dfa660",
+            "wall": 1.4950644589999982,
+            "warmup": false
+          }
+        ],
+        "preset": "medium",
+        "ranking_eligible": false,
+        "reps": 8,
+        "script": "728da178cf3d6676975874dd20657f6c7fd8e4ae7b74f87490f99f6081dcbed3",
+        "start": "2026-12-14T07:37:09.137671+00:00",
+        "status": "identical",
+        "suite": "24652961977bce97c2bf9805e2340ce9b5e16ecbcaa26e78af5d9b4a9f141c00",
+        "variant": "intra",
+        "wall": {
+          "median": 1.4604255409125966,
+          "paired_reduction_pct": [
+            4.484033245626007,
+            -27.645392888146937,
+            0.642277246715317,
+            1.995612784609957,
+            2.5998582841569196,
+            0.9252382972152362,
+            2.1471527405161894,
+            0.5355455379733476
+          ],
+          "patched": 1.4842068954999998,
+          "stock": 1.508213458500002
+        }
+      }
+    },
+    "river": {
+      "check": {
+        "ffmpeg": "6d175a4743ca50256e89a8cdd731100f9cee33bd79aeea46894d209410dc6617",
+        "frame_digest": "0dca2dd56572e04dca52918e0cdf801417e158bed449f927544b6d517119660d",
+        "frames": 60,
+        "reader": "3989aeec02c9e4e255933f6e248a209f8d6e72f3b05ebfa7c3ca34bf9a723c91",
+        "results_sha256": "d506c7e38b511f38884866fe42ba59797faa5caabb7b11dcbb00a186fd9ad8ee",
+        "summary": {
+          "cpu": {
+            "median": 0.6989469650253377,
+            "range": [
+              -0.025969451707408275,
+              1.2888118448244557
+            ],
+            "wins": 3
+          },
+          "wall": {
+            "median": 0.2092586182064593,
+            "range": [
+              -0.37632314778777154,
+              0.9902902130464963
+            ],
+            "wins": 2
+          }
+        }
+      },
+      "input": {
+        "author": "Digitura",
+        "canonical": "yuv420p10le",
+        "canonical_sha256": "f45c7fa43bcd782d24ba9e55550dec5d8a2222a79d3f4fa20ea8565f3c48146c",
+        "category": "water/mist",
+        "chroma_location": "unspecified",
+        "command": [
+          "-nostdin",
+          "-xerror",
+          "-threads",
+          "2",
+          "-filter_threads",
+          "1",
+          "-i",
+          "Misty_river.webm",
+          "-an",
+          "-vf",
+          "trim=end_frame=250,showinfo,format=yuv420p10le",
+          "-fps_mode",
+          "passthrough",
+          "-f",
+          "rawvideo",
+          "fixtures/river.yuv"
+        ],
+        "count": 250,
+        "ffmpeg": "6d175a4743ca50256e89a8cdd731100f9cee33bd79aeea46894d209410dc6617",
+        "first": 0,
+        "group": "digitura-misty-river",
+        "hdr": false,
+        "id": "river",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "original": "17dfe6e9154647ab7bb1942227d1a38cdcde2f3afc00bc75684b62c9abc24e39",
+        "page": "https://commons.wikimedia.org/wiki/File:Misty_river.webm",
+        "properties": {
+          "codec_name": "vp9",
+          "color_primaries": "bt709",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "fps": "50",
+          "frames": 250,
+          "height": 1080,
+          "level": null,
+          "pix_fmt": "yuv420p",
+          "profile": "Profile 0",
+          "width": 1920
+        },
+        "source": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Misty_river.webm",
+        "split": "development only, lossy 50fps transcode"
+      },
+      "record": {
+        "binaries": {
+          "intra": "f1eeebe60f6afb4d09112cc824bd948f3443f94ddc5f91e6b4ae76cc7b002475",
+          "ref": "e862be0d00bb795f808f2c0ae918cb5c8aa40d047bab0c3f73ae733aec0ee5e7"
+        },
+        "clip": "river",
+        "count": 60,
+        "cpu": {
+          "median": 0.6989469650253377,
+          "paired_reduction_pct": [
+            0.7088543417486437,
+            1.2888118448244557,
+            -0.025969451707408275,
+            0.6890395883020317
+          ],
+          "patched": 6.3065185,
+          "stock": 6.3695285
+        },
+        "crf": 22,
+        "end": "2026-12-14T07:39:12.686722+00:00",
+        "flags": [
+          "--input-depth",
+          "10",
+          "--input-res",
+          "1920x1080",
+          "--fps",
+          "50",
+          "--preset",
+          "medium",
+          "--profile",
+          "main10",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--keyint",
+          "100",
+          "--min-keyint",
+          "100",
+          "--no-open-gop",
+          "--no-scenecut",
+          "--vbv-maxrate",
+          "20000",
+          "--vbv-bufsize",
+          "20000",
+          "--level-idc",
+          "4.1",
+          "--no-high-tier",
+          "--hrd",
+          "--colorprim",
+          "bt709",
+          "--transfer",
+          "bt709",
+          "--colormatrix",
+          "bt709",
+          "--range",
+          "limited",
+          "--no-info",
+          "--no-progress"
+        ],
+        "observations": [
+          {
+            "bytes": 1383342,
+            "cpu": 6.420911,
+            "name": "intra",
+            "pair": 0,
+            "sha256": "a8c374b187334dcf2f00621b405c6b3eb788b20e11315f4cb611b94fc3606ea0",
+            "wall": 2.364875583,
+            "warmup": true
+          },
+          {
+            "bytes": 1383342,
+            "cpu": 6.3847640000000006,
+            "name": "ref",
+            "pair": 0,
+            "sha256": "a8c374b187334dcf2f00621b405c6b3eb788b20e11315f4cb611b94fc3606ea0",
+            "wall": 2.35601125,
+            "warmup": true
+          },
+          {
+            "bytes": 1383342,
+            "cpu": 6.327393,
+            "name": "ref",
+            "pair": 1,
+            "sha256": "a8c374b187334dcf2f00621b405c6b3eb788b20e11315f4cb611b94fc3606ea0",
+            "wall": 2.3239871250000004,
+            "warmup": false
+          },
+          {
+            "bytes": 1383342,
+            "cpu": 6.282541,
+            "name": "intra",
+            "pair": 1,
+            "sha256": "a8c374b187334dcf2f00621b405c6b3eb788b20e11315f4cb611b94fc3606ea0",
+            "wall": 2.3072493750000005,
+            "warmup": false
+          },
+          {
+            "bytes": 1383342,
+            "cpu": 6.294542,
+            "name": "intra",
+            "pair": 2,
+            "sha256": "a8c374b187334dcf2f00621b405c6b3eb788b20e11315f4cb611b94fc3606ea0",
+            "wall": 2.299239041,
+            "warmup": false
+          },
+          {
+            "bytes": 1383342,
+            "cpu": 6.376726000000001,
+            "name": "ref",
+            "pair": 2,
+            "sha256": "a8c374b187334dcf2f00621b405c6b3eb788b20e11315f4cb611b94fc3606ea0",
+            "wall": 2.3222359159999986,
+            "warmup": false
+          },
+          {
+            "bytes": 1383342,
+            "cpu": 6.376723,
+            "name": "ref",
+            "pair": 3,
+            "sha256": "a8c374b187334dcf2f00621b405c6b3eb788b20e11315f4cb611b94fc3606ea0",
+            "wall": 2.337042792,
+            "warmup": false
+          },
+          {
+            "bytes": 1383342,
+            "cpu": 6.378379,
+            "name": "intra",
+            "pair": 3,
+            "sha256": "a8c374b187334dcf2f00621b405c6b3eb788b20e11315f4cb611b94fc3606ea0",
+            "wall": 2.3458376250000015,
+            "warmup": false
+          },
+          {
+            "bytes": 1383342,
+            "cpu": 6.318495,
+            "name": "intra",
+            "pair": 4,
+            "sha256": "a8c374b187334dcf2f00621b405c6b3eb788b20e11315f4cb611b94fc3606ea0",
+            "wall": 2.312864375,
+            "warmup": false
+          },
+          {
+            "bytes": 1383342,
+            "cpu": 6.362334000000001,
+            "name": "ref",
+            "pair": 4,
+            "sha256": "a8c374b187334dcf2f00621b405c6b3eb788b20e11315f4cb611b94fc3606ea0",
+            "wall": 2.305907458,
+            "warmup": false
+          }
+        ],
+        "preset": "medium",
+        "ranking_eligible": false,
+        "reps": 4,
+        "script": "728da178cf3d6676975874dd20657f6c7fd8e4ae7b74f87490f99f6081dcbed3",
+        "start": "2026-12-14T07:38:49.396430+00:00",
+        "status": "identical",
+        "suite": "f45c7fa43bcd782d24ba9e55550dec5d8a2222a79d3f4fa20ea8565f3c48146c",
+        "variant": "intra",
+        "wall": {
+          "median": 0.2092586182064593,
+          "paired_reduction_pct": [
+            0.7202169848509743,
+            0.9902902130464963,
+            -0.37632314778777154,
+            -0.3016997484380557
+          ],
+          "patched": 2.3100568750000003,
+          "stock": 2.3231115204999995
+        }
+      }
+    },
+    "scroll": {
+      "check": {
+        "ffmpeg": "6d175a4743ca50256e89a8cdd731100f9cee33bd79aeea46894d209410dc6617",
+        "frame_digest": "0418176243eb2452f8c4bbec5799f064d1cd51f13cbd41f1670afb832a808070",
+        "frames": 40,
+        "reader": "3989aeec02c9e4e255933f6e248a209f8d6e72f3b05ebfa7c3ca34bf9a723c91",
+        "results_sha256": "78970d3257c60d2ccaa8dbe1bde66c720bece2053f43cf333812000f1feec410",
+        "summary": {
+          "cpu": {
+            "median": 2.9484137006262676,
+            "range": [
+              2.5130407371902863,
+              3.3837866640622494
+            ],
+            "wins": 2
+          },
+          "wall": {
+            "median": 3.3632313518305756,
+            "range": [
+              3.1130417329008786,
+              3.6134209707602727
+            ],
+            "wins": 2
+          }
+        }
+      },
+      "input": {
+        "args": [
+          "-v",
+          "error",
+          "-nostdin",
+          "-filter_threads",
+          "1",
+          "-f",
+          "lavfi",
+          "-i",
+          "testsrc2=s=2048x1080:r=50,crop=1920:1080:x=2*mod(n*4\\,64):y=0,format=yuv420p10le",
+          "-frames:v",
+          "100",
+          "-f",
+          "rawvideo",
+          "fixtures/scroll.yuv"
+        ],
+        "ffmpeg": "6d175a4743ca50256e89a8cdd731100f9cee33bd79aeea46894d209410dc6617",
+        "graph": "testsrc2=s=2048x1080:r=50,crop=1920:1080:x=2*mod(n*4\\,64):y=0",
+        "sha256": "05b44f90ca086665a24d0324248d6f9d96d7b85d218187f0c84586e074ced5bc"
+      },
+      "record": {
+        "binaries": {
+          "intra": "f1eeebe60f6afb4d09112cc824bd948f3443f94ddc5f91e6b4ae76cc7b002475",
+          "ref": "e862be0d00bb795f808f2c0ae918cb5c8aa40d047bab0c3f73ae733aec0ee5e7"
+        },
+        "clip": "scroll",
+        "count": 40,
+        "cpu": {
+          "median": 2.9484137006262676,
+          "paired_reduction_pct": [
+            3.3837866640622494,
+            2.5130407371902863
+          ],
+          "patched": 2.699962,
+          "stock": 2.782
+        },
+        "crf": 28,
+        "end": "2026-12-14T07:39:30.886030+00:00",
+        "flags": [
+          "--input-depth",
+          "10",
+          "--input-res",
+          "1920x1080",
+          "--fps",
+          "50",
+          "--preset",
+          "fast",
+          "--profile",
+          "main10",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--keyint",
+          "100",
+          "--min-keyint",
+          "100",
+          "--no-open-gop",
+          "--no-scenecut",
+          "--vbv-maxrate",
+          "20000",
+          "--vbv-bufsize",
+          "20000",
+          "--level-idc",
+          "4.1",
+          "--no-high-tier",
+          "--hrd",
+          "--colorprim",
+          "bt709",
+          "--transfer",
+          "bt709",
+          "--colormatrix",
+          "bt709",
+          "--range",
+          "limited",
+          "--no-info",
+          "--no-progress"
+        ],
+        "observations": [
+          {
+            "bytes": 586459,
+            "cpu": 2.697169,
+            "name": "intra",
+            "pair": 0,
+            "sha256": "335b6f5859206bee1f55e7391f194f69cdb310209d1dcb8cda2d0fed4b2b51be",
+            "wall": 1.037254333,
+            "warmup": true
+          },
+          {
+            "bytes": 586459,
+            "cpu": 2.760018,
+            "name": "ref",
+            "pair": 0,
+            "sha256": "335b6f5859206bee1f55e7391f194f69cdb310209d1dcb8cda2d0fed4b2b51be",
+            "wall": 1.0613021249999999,
+            "warmup": true
+          },
+          {
+            "bytes": 586459,
+            "cpu": 2.785016,
+            "name": "ref",
+            "pair": 1,
+            "sha256": "335b6f5859206bee1f55e7391f194f69cdb310209d1dcb8cda2d0fed4b2b51be",
+            "wall": 1.0766920410000003,
+            "warmup": false
+          },
+          {
+            "bytes": 586459,
+            "cpu": 2.690777,
+            "name": "intra",
+            "pair": 1,
+            "sha256": "335b6f5859206bee1f55e7391f194f69cdb310209d1dcb8cda2d0fed4b2b51be",
+            "wall": 1.0377866249999994,
+            "warmup": false
+          },
+          {
+            "bytes": 586459,
+            "cpu": 2.709147,
+            "name": "intra",
+            "pair": 2,
+            "sha256": "335b6f5859206bee1f55e7391f194f69cdb310209d1dcb8cda2d0fed4b2b51be",
+            "wall": 1.0440249580000005,
+            "warmup": false
+          },
+          {
+            "bytes": 586459,
+            "cpu": 2.7789840000000003,
+            "name": "ref",
+            "pair": 2,
+            "sha256": "335b6f5859206bee1f55e7391f194f69cdb310209d1dcb8cda2d0fed4b2b51be",
+            "wall": 1.0775701670000002,
+            "warmup": false
+          }
+        ],
+        "preset": "fast",
+        "ranking_eligible": false,
+        "reps": 2,
+        "script": "728da178cf3d6676975874dd20657f6c7fd8e4ae7b74f87490f99f6081dcbed3",
+        "start": "2026-12-14T07:39:24.545814+00:00",
+        "status": "identical",
+        "suite": "05b44f90ca086665a24d0324248d6f9d96d7b85d218187f0c84586e074ced5bc",
+        "variant": "intra",
+        "wall": {
+          "median": 3.3632313518305756,
+          "paired_reduction_pct": [
+            3.6134209707602727,
+            3.1130417329008786
+          ],
+          "patched": 1.0409057915,
+          "stock": 1.0771311040000002
+        }
+      }
+    },
+    "slides": {
+      "check": {
+        "ffmpeg": "6d175a4743ca50256e89a8cdd731100f9cee33bd79aeea46894d209410dc6617",
+        "frame_digest": "92414192dd93825014b579037e67ffcf328d0f44ec6460c2bfc5c766beb3850a",
+        "frames": 100,
+        "reader": "3989aeec02c9e4e255933f6e248a209f8d6e72f3b05ebfa7c3ca34bf9a723c91",
+        "results_sha256": "1e6bca19e60937dd7e4f9edd6f7abc0bc6a98a4bc1103ae53e8629c5172ecac9",
+        "summary": {
+          "cpu": {
+            "median": 4.927446529068197,
+            "range": [
+              3.6495233454075793,
+              6.074301540747918
+            ],
+            "wins": 6
+          },
+          "wall": {
+            "median": 4.5574753910657515,
+            "range": [
+              3.3781956545916647,
+              5.532671595230331
+            ],
+            "wins": 6
+          }
+        }
+      },
+      "input": {
+        "args": [
+          "-v",
+          "error",
+          "-nostdin",
+          "-f",
+          "lavfi",
+          "-i",
+          "color=c=0x142638:s=1920x1080:r=50,drawtext=fontfile=/System/Library/Fonts/Menlo.ttc:text=Codec Autoresearch:x=160:y=110:fontsize=76:fontcolor=0x72F5C3,drawtext=fontfile=/System/Library/Fonts/Menlo.ttc:text=01   Make a prediction:x=160:y=300:fontsize=48:fontcolor=white,drawtext=fontfile=/System/Library/Fonts/Menlo.ttc:text=02   Measure the error:x=160:y=490:fontsize=48:fontcolor=white,drawtext=fontfile=/System/Library/Fonts/Menlo.ttc:text=03   Stop at zero:x=160:y=680:fontsize=48:fontcolor=white,drawtext=fontfile=/System/Library/Fonts/Menlo.ttc:text=Same bytes. Less work.:x=160:y=870:fontsize=48:fontcolor=white[bg];color=c=0xFB6F50:s=28x28:r=50[p];[bg][p]overlay=x=100+4*sin(n/6):y=306+190*floor(n/34)+6*cos(n/7),format=yuv420p10le",
+          "-frames:v",
+          "100",
+          "-f",
+          "rawvideo",
+          "fixtures/slides.yuv"
+        ],
+        "ffmpeg": "6d175a4743ca50256e89a8cdd731100f9cee33bd79aeea46894d209410dc6617",
+        "font": "f2d400484a6aace67980730ec0a9ef24ce9e535a2604f118e6fdc2510021b85f",
+        "sha256": "7c756683981ef7866233eb8653d98e443beede17b4afad8b0a270cd665912de6"
+      },
+      "record": {
+        "binaries": {
+          "intra": "f1eeebe60f6afb4d09112cc824bd948f3443f94ddc5f91e6b4ae76cc7b002475",
+          "ref": "e862be0d00bb795f808f2c0ae918cb5c8aa40d047bab0c3f73ae733aec0ee5e7"
+        },
+        "clip": "slides",
+        "count": 100,
+        "cpu": {
+          "median": 4.927446529068197,
+          "paired_reduction_pct": [
+            5.562580363368641,
+            5.965988170798752,
+            6.074301540747918,
+            4.132938180617229,
+            4.292312694767753,
+            3.6495233454075793
+          ],
+          "patched": 3.3074744999999997,
+          "stock": 3.466137
+        },
+        "crf": 22,
+        "end": "2026-12-14T07:38:28.657788+00:00",
+        "flags": [
+          "--input-depth",
+          "10",
+          "--input-res",
+          "1920x1080",
+          "--fps",
+          "50",
+          "--preset",
+          "medium",
+          "--profile",
+          "main10",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--keyint",
+          "100",
+          "--min-keyint",
+          "100",
+          "--no-open-gop",
+          "--no-scenecut",
+          "--vbv-maxrate",
+          "20000",
+          "--vbv-bufsize",
+          "20000",
+          "--level-idc",
+          "4.1",
+          "--no-high-tier",
+          "--hrd",
+          "--colorprim",
+          "bt709",
+          "--transfer",
+          "bt709",
+          "--colormatrix",
+          "bt709",
+          "--range",
+          "limited",
+          "--no-info",
+          "--no-progress"
+        ],
+        "observations": [
+          {
+            "bytes": 41076,
+            "cpu": 3.2835590000000003,
+            "name": "intra",
+            "pair": 0,
+            "sha256": "0087651b99e4665688ed8b06faf11f7d08feabaf648d6be9182c719bce90d7d7",
+            "wall": 1.170891166,
+            "warmup": true
+          },
+          {
+            "bytes": 41076,
+            "cpu": 3.437437,
+            "name": "ref",
+            "pair": 0,
+            "sha256": "0087651b99e4665688ed8b06faf11f7d08feabaf648d6be9182c719bce90d7d7",
+            "wall": 1.2191364999999998,
+            "warmup": true
+          },
+          {
+            "bytes": 41076,
+            "cpu": 3.466287,
+            "name": "ref",
+            "pair": 1,
+            "sha256": "0087651b99e4665688ed8b06faf11f7d08feabaf648d6be9182c719bce90d7d7",
+            "wall": 1.2284696250000002,
+            "warmup": false
+          },
+          {
+            "bytes": 41076,
+            "cpu": 3.273472,
+            "name": "intra",
+            "pair": 1,
+            "sha256": "0087651b99e4665688ed8b06faf11f7d08feabaf648d6be9182c719bce90d7d7",
+            "wall": 1.169768458,
+            "warmup": false
+          },
+          {
+            "bytes": 41076,
+            "cpu": 3.270029,
+            "name": "intra",
+            "pair": 2,
+            "sha256": "0087651b99e4665688ed8b06faf11f7d08feabaf648d6be9182c719bce90d7d7",
+            "wall": 1.1636629999999997,
+            "warmup": false
+          },
+          {
+            "bytes": 41076,
+            "cpu": 3.477496,
+            "name": "ref",
+            "pair": 2,
+            "sha256": "0087651b99e4665688ed8b06faf11f7d08feabaf648d6be9182c719bce90d7d7",
+            "wall": 1.2287452920000002,
+            "warmup": false
+          },
+          {
+            "bytes": 41076,
+            "cpu": 3.55282,
+            "name": "ref",
+            "pair": 3,
+            "sha256": "0087651b99e4665688ed8b06faf11f7d08feabaf648d6be9182c719bce90d7d7",
+            "wall": 1.2537199579999996,
+            "warmup": false
+          },
+          {
+            "bytes": 41076,
+            "cpu": 3.337011,
+            "name": "intra",
+            "pair": 3,
+            "sha256": "0087651b99e4665688ed8b06faf11f7d08feabaf648d6be9182c719bce90d7d7",
+            "wall": 1.18435575,
+            "warmup": false
+          },
+          {
+            "bytes": 41076,
+            "cpu": 3.309168,
+            "name": "intra",
+            "pair": 4,
+            "sha256": "0087651b99e4665688ed8b06faf11f7d08feabaf648d6be9182c719bce90d7d7",
+            "wall": 1.183291166,
+            "warmup": false
+          },
+          {
+            "bytes": 41076,
+            "cpu": 3.4518299999999997,
+            "name": "ref",
+            "pair": 4,
+            "sha256": "0087651b99e4665688ed8b06faf11f7d08feabaf648d6be9182c719bce90d7d7",
+            "wall": 1.2246626670000005,
+            "warmup": false
+          },
+          {
+            "bytes": 41076,
+            "cpu": 3.4659869999999997,
+            "name": "ref",
+            "pair": 5,
+            "sha256": "0087651b99e4665688ed8b06faf11f7d08feabaf648d6be9182c719bce90d7d7",
+            "wall": 1.2366100839999987,
+            "warmup": false
+          },
+          {
+            "bytes": 41076,
+            "cpu": 3.3172159999999997,
+            "name": "intra",
+            "pair": 5,
+            "sha256": "0087651b99e4665688ed8b06faf11f7d08feabaf648d6be9182c719bce90d7d7",
+            "wall": 1.1829838339999998,
+            "warmup": false
+          },
+          {
+            "bytes": 41076,
+            "cpu": 3.3057809999999996,
+            "name": "intra",
+            "pair": 6,
+            "sha256": "0087651b99e4665688ed8b06faf11f7d08feabaf648d6be9182c719bce90d7d7",
+            "wall": 1.1805079999999997,
+            "warmup": false
+          },
+          {
+            "bytes": 41076,
+            "cpu": 3.430996,
+            "name": "ref",
+            "pair": 6,
+            "sha256": "0087651b99e4665688ed8b06faf11f7d08feabaf648d6be9182c719bce90d7d7",
+            "wall": 1.228120582999999,
+            "warmup": false
+          }
+        ],
+        "preset": "medium",
+        "ranking_eligible": false,
+        "reps": 6,
+        "script": "728da178cf3d6676975874dd20657f6c7fd8e4ae7b74f87490f99f6081dcbed3",
+        "start": "2026-12-14T07:38:11.794372+00:00",
+        "status": "identical",
+        "suite": "7c756683981ef7866233eb8653d98e443beede17b4afad8b0a270cd665912de6",
+        "variant": "intra",
+        "wall": {
+          "median": 4.5574753910657515,
+          "paired_reduction_pct": [
+            4.778397919281085,
+            5.296646296326191,
+            5.532671595230331,
+            3.3781956545916647,
+            4.336552862850418,
+            3.8768654852843087
+          ],
+          "patched": 1.1817459169999998,
+          "stock": 1.2286074585000002
+        }
+      }
+    },
+    "tiles": {
+      "check": {
+        "ffmpeg": "6d175a4743ca50256e89a8cdd731100f9cee33bd79aeea46894d209410dc6617",
+        "frame_digest": "67da177ec1bd8368a8d8411b52bf50d502351c993d5ad2e65cacd3471925be82",
+        "frames": 40,
+        "reader": "3989aeec02c9e4e255933f6e248a209f8d6e72f3b05ebfa7c3ca34bf9a723c91",
+        "results_sha256": "3b1366a8ae88a68f09e5cf48ca30ca23e813a45a52e186de310bc778a13356e9",
+        "summary": {
+          "cpu": {
+            "median": 1.219608201779665,
+            "range": [
+              1.1616532283510117,
+              1.2775631752083183
+            ],
+            "wins": 2
+          },
+          "wall": {
+            "median": 1.6120781380336124,
+            "range": [
+              1.4293657165077467,
+              1.7947905595594782
+            ],
+            "wins": 2
+          }
+        }
+      },
+      "input": {
+        "args": [
+          "-v",
+          "error",
+          "-nostdin",
+          "-filter_threads",
+          "1",
+          "-f",
+          "lavfi",
+          "-i",
+          "color=c=0x182230:s=1920x1080:r=50,drawgrid=w=64:h=32:t=1:c=0x7e8e96[bg];testsrc=s=768x432:r=50[v];[bg][v]overlay=x=200+3*n:y=324,format=yuv420p10le",
+          "-frames:v",
+          "100",
+          "-f",
+          "rawvideo",
+          "fixtures/tiles.yuv"
+        ],
+        "ffmpeg": "6d175a4743ca50256e89a8cdd731100f9cee33bd79aeea46894d209410dc6617",
+        "graph": "color=c=0x182230:s=1920x1080:r=50,drawgrid=w=64:h=32:t=1:c=0x7e8e96[bg];testsrc=s=768x432:r=50[v];[bg][v]overlay=x=200+3*n:y=324",
+        "sha256": "71d6255210822170ed87b515385816820fd3a50db802c0e80185c7c7d8b2cb0d"
+      },
+      "record": {
+        "binaries": {
+          "intra": "f1eeebe60f6afb4d09112cc824bd948f3443f94ddc5f91e6b4ae76cc7b002475",
+          "ref": "e862be0d00bb795f808f2c0ae918cb5c8aa40d047bab0c3f73ae733aec0ee5e7"
+        },
+        "clip": "tiles",
+        "count": 40,
+        "cpu": {
+          "median": 1.219608201779665,
+          "paired_reduction_pct": [
+            1.2775631752083183,
+            1.1616532283510117
+          ],
+          "patched": 4.880949,
+          "stock": 4.9412199999999995
+        },
+        "crf": 18,
+        "end": "2026-12-14T07:39:24.177426+00:00",
+        "flags": [
+          "--input-depth",
+          "10",
+          "--input-res",
+          "1920x1080",
+          "--fps",
+          "50",
+          "--preset",
+          "slow",
+          "--profile",
+          "main10",
+          "--pools",
+          "3",
+          "--frame-threads",
+          "1",
+          "--keyint",
+          "100",
+          "--min-keyint",
+          "100",
+          "--no-open-gop",
+          "--no-scenecut",
+          "--vbv-maxrate",
+          "20000",
+          "--vbv-bufsize",
+          "20000",
+          "--level-idc",
+          "4.1",
+          "--no-high-tier",
+          "--hrd",
+          "--colorprim",
+          "bt709",
+          "--transfer",
+          "bt709",
+          "--colormatrix",
+          "bt709",
+          "--range",
+          "limited",
+          "--no-info",
+          "--no-progress"
+        ],
+        "observations": [
+          {
+            "bytes": 52070,
+            "cpu": 5.043166,
+            "name": "intra",
+            "pair": 0,
+            "sha256": "14ced4507d73bba11bbd8ad492dda0f27b0f5653732906f9d9d70d8e59bee565",
+            "wall": 1.926578459,
+            "warmup": true
+          },
+          {
+            "bytes": 52070,
+            "cpu": 4.916544,
+            "name": "ref",
+            "pair": 0,
+            "sha256": "14ced4507d73bba11bbd8ad492dda0f27b0f5653732906f9d9d70d8e59bee565",
+            "wall": 1.8285468340000004,
+            "warmup": true
+          },
+          {
+            "bytes": 52070,
+            "cpu": 4.9541189999999995,
+            "name": "ref",
+            "pair": 1,
+            "sha256": "14ced4507d73bba11bbd8ad492dda0f27b0f5653732906f9d9d70d8e59bee565",
+            "wall": 1.8620139169999996,
+            "warmup": false
+          },
+          {
+            "bytes": 52070,
+            "cpu": 4.890827000000001,
+            "name": "intra",
+            "pair": 1,
+            "sha256": "14ced4507d73bba11bbd8ad492dda0f27b0f5653732906f9d9d70d8e59bee565",
+            "wall": 1.828594667,
+            "warmup": false
+          },
+          {
+            "bytes": 52070,
+            "cpu": 4.871071,
+            "name": "intra",
+            "pair": 2,
+            "sha256": "14ced4507d73bba11bbd8ad492dda0f27b0f5653732906f9d9d70d8e59bee565",
+            "wall": 1.8161021249999996,
+            "warmup": false
+          },
+          {
+            "bytes": 52070,
+            "cpu": 4.928321,
+            "name": "ref",
+            "pair": 2,
+            "sha256": "14ced4507d73bba11bbd8ad492dda0f27b0f5653732906f9d9d70d8e59bee565",
+            "wall": 1.8424372920000014,
+            "warmup": false
+          }
+        ],
+        "preset": "slow",
+        "ranking_eligible": false,
+        "reps": 2,
+        "script": "728da178cf3d6676975874dd20657f6c7fd8e4ae7b74f87490f99f6081dcbed3",
+        "start": "2026-12-14T07:39:13.068395+00:00",
+        "status": "identical",
+        "suite": "71d6255210822170ed87b515385816820fd3a50db802c0e80185c7c7d8b2cb0d",
+        "variant": "intra",
+        "wall": {
+          "median": 1.6120781380336124,
+          "paired_reduction_pct": [
+            1.7947905595594782,
+            1.4293657165077467
+          ],
+          "patched": 1.8223483959999998,
+          "stock": 1.8522256045000005
+        }
+      }
+    }
+  }
+}

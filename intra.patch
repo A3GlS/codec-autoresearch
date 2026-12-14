@@ -1,0 +1,89 @@
+--- a/source/encoder/slicetype.cpp
++++ b/source/encoder/slicetype.cpp
+@@ -754,8 +754,6 @@
+             for (int i = 1; i <= 2 * cuSize; i++)
+                 samples[cuSize2 + i] = pixCur[i * fenc.lumaStride];    /* left */
+ 
+-            primitives.cu[sizeIdx].intra_filter(samples, filtered);
+-
+             int cost, icost = me.COST_MAX;
+             uint32_t ilowmode = 0;
+ 
+@@ -764,38 +762,46 @@
+             cost = satd(fencIntra, cuSize, prediction, cuSize);
+             COPY2_IF_LT(icost, cost, ilowmode, DC_IDX);
+ 
+-            primitives.cu[sizeIdx].intra_pred[PLANAR_IDX](prediction, cuSize, neighbours[planar], 0, 0);
+-            cost = satd(fencIntra, cuSize, prediction, cuSize);
+-            COPY2_IF_LT(icost, cost, ilowmode, PLANAR_IDX);
+-
+-            /* scan angular predictions */
+-            int filter, acost = me.COST_MAX;
+-            uint32_t mode, alowmode = 4;
+-            for (mode = 5; mode < 35; mode += 5)
+-            {
+-                filter = !!(g_intraFilterFlags[mode] & cuSize);
+-                primitives.cu[sizeIdx].intra_pred[mode](prediction, cuSize, neighbours[filter], mode, cuSize <= 16);
++            /* SATD is non-negative and ties retain the earlier mode. */
++            if (icost)
++            {
++                primitives.cu[sizeIdx].intra_filter(samples, filtered);
++                primitives.cu[sizeIdx].intra_pred[PLANAR_IDX](prediction, cuSize, neighbours[planar], 0, 0);
+                 cost = satd(fencIntra, cuSize, prediction, cuSize);
+-                COPY2_IF_LT(acost, cost, alowmode, mode);
+-            }
+-            for (uint32_t dist = 2; dist >= 1; dist--)
+-            {
+-                int minusmode = alowmode - dist;
+-                int plusmode = alowmode + dist;
+-
+-                mode = minusmode;
+-                filter = !!(g_intraFilterFlags[mode] & cuSize);
+-                primitives.cu[sizeIdx].intra_pred[mode](prediction, cuSize, neighbours[filter], mode, cuSize <= 16);
+-                cost = satd(fencIntra, cuSize, prediction, cuSize);
+-                COPY2_IF_LT(acost, cost, alowmode, mode);
+-
+-                mode = plusmode;
+-                filter = !!(g_intraFilterFlags[mode] & cuSize);
+-                primitives.cu[sizeIdx].intra_pred[mode](prediction, cuSize, neighbours[filter], mode, cuSize <= 16);
+-                cost = satd(fencIntra, cuSize, prediction, cuSize);
+-                COPY2_IF_LT(acost, cost, alowmode, mode);
+-            }
+-            COPY2_IF_LT(icost, acost, ilowmode, alowmode);
++                COPY2_IF_LT(icost, cost, ilowmode, PLANAR_IDX);
++
++                /* scan angular predictions */
++                int filter, acost = icost ? me.COST_MAX : 0;
++                uint32_t mode, alowmode = 4;
++                for (mode = 5; mode < 35 && acost; mode += 5)
++                {
++                    filter = !!(g_intraFilterFlags[mode] & cuSize);
++                    primitives.cu[sizeIdx].intra_pred[mode](prediction, cuSize, neighbours[filter], mode, cuSize <= 16);
++                    cost = satd(fencIntra, cuSize, prediction, cuSize);
++                    COPY2_IF_LT(acost, cost, alowmode, mode);
++                }
++                for (uint32_t dist = 2; dist >= 1 && acost; dist--)
++                {
++                    int minusmode = alowmode - dist;
++                    int plusmode = alowmode + dist;
++
++                    mode = minusmode;
++                    filter = !!(g_intraFilterFlags[mode] & cuSize);
++                    primitives.cu[sizeIdx].intra_pred[mode](prediction, cuSize, neighbours[filter], mode, cuSize <= 16);
++                    cost = satd(fencIntra, cuSize, prediction, cuSize);
++                    COPY2_IF_LT(acost, cost, alowmode, mode);
++
++                    if (!acost)
++                        break;
++
++                    mode = plusmode;
++                    filter = !!(g_intraFilterFlags[mode] & cuSize);
++                    primitives.cu[sizeIdx].intra_pred[mode](prediction, cuSize, neighbours[filter], mode, cuSize <= 16);
++                    cost = satd(fencIntra, cuSize, prediction, cuSize);
++                    COPY2_IF_LT(acost, cost, alowmode, mode);
++                }
++                COPY2_IF_LT(icost, acost, ilowmode, alowmode);
++            }
+ 
+             icost += intraPenalty + lowresPenalty; /* estimate intra signal cost */
+ 

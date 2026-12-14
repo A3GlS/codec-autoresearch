@@ -1,0 +1,10 @@
+worktrees/
+fixtures/
+runs/
+__pycache__/
+*.pyc
+*.hevc
+*.yuv
+*.zip
+.DS_Store
+.env*
