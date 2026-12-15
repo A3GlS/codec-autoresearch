@@ -4,6 +4,13 @@ We test small changes to existing encoders that could save computing time or imp
 
 **[Run a bounded experiment](PROGRAM.md) · [Pick a task](https://github.com/ijdf/codec-autoresearch/issues) · [Contribution and credit](CONTRIBUTING.md)**
 
+## x265 contributions • 15 December 2026
+
+* **[Weighted-row regression test](https://github.com/xiujunwang-dev/x265/pull/1)** — The [author of x265 #1062](https://github.com/Multicorewareinc/x265/pull/1062#issuecomment-7725069684) independently reproduced the issue, confirmed the fix and reported all 12,416 test comparisons passed. At their request we submitted the [test](S15.md) to their fix branch. Credit for the encoder fix belongs to xiujunwang-dev.
+* **[Main10 NEON optimisation, draft #1084](https://github.com/Multicorewareinc/x265/pull/1084)** — A one-file change to two ARM interpolation helpers. The [per-shape measurements](arm-timings.txt) cover one M3 Max. Whole-encoder performance remains open.
+
+**Replicate on your hardware** · [Physical Linux AVX2, Q vs Q16](https://github.com/ijdf/codec-autoresearch/issues/5) · [A second ARM processor](https://github.com/ijdf/codec-autoresearch/issues/4) · [Linux weighted-row test](https://github.com/ijdf/codec-autoresearch/issues/1)
+
 ## Latest research
 
 **[S18 · Which x265 filters get faster?](S18.md)** On one M3 Max, 24 of 25 new rectangular cases cleared the filter screen. One control was too noisy. The full-encoder effect is still open. [Review the measurements](arm-timings.txt) or [test stock vs Q vs Q16 on physical AVX2 hardware](S18.md#physical-avx2-replication). Run `python3 verify_s18.py` to check the saved records.
@@ -94,4 +101,4 @@ The fixed runner stops on a mismatch and reserves existing output folders. The t
 
 ## Help replicate
 
-The next test is longer, independently sourced screen recordings and natural video on another machine, including x86. See [contributing](CONTRIBUTING.md) and [credit and licensing](NOTICE.md). This is a development result with no holdout, leaderboard credit or upstream submission. GPL-2.0-or-later.
+The next test is longer, independently sourced screen recordings and natural video on another machine, including x86. See [contributing](CONTRIBUTING.md) and [credit and licensing](NOTICE.md). S04 remains a development result with no holdout, leaderboard credit or upstream submission. GPL-2.0-or-later.

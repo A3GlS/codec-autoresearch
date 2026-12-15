@@ -33,7 +33,7 @@ Run `python3 verify_stack.py` from the repository root. It checks the ZIP, manif
 
 All 20 isolated cases passed the local screen (9.39–33.12% median time reductions), plus 14,400 direct comparisons, primitive checks and paired encodes. Misty River alone showed 3.64% elapsed and 1.81% CPU reductions with six wins each. Running Stream control failed. The separate quarter patch passed 29/40 isolated cases. The joint filters alone showed 1.55% elapsed reduction on Misty River and failed Running Stream control. Never sum these effects.
 
-Use s10/package/README.md, RESULTS.md, NOTICE.md and check.sh. Repeat the direct tests on a second ARM processor, check 8/10/12-bit builds and run upstream smoke tests before proposing integration. Report both slow and fast cells, compiler, CPU, dispatch, before/after times and failures. No upstream submission of this optimisation yet.
+Use s10/package/README.md, RESULTS.md, NOTICE.md and check.sh. Repeat the direct tests on a second ARM processor and run upstream smoke tests. [S18](S18.md) records the 8/10/12-bit and multilib builds. Report both slow and fast cells, compiler, CPU, dispatch, before/after times and failures. The standalone half-phase change is [draft x265 PR #1084](https://github.com/Multicorewareinc/x265/pull/1084).
 
 ## Experiment ledger
 
