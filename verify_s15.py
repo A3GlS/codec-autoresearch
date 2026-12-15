@@ -5,7 +5,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
-LOCK = 'e283e89a91f33dd456e44205b31683b276ebacda057ea4ebddf688913c9b016f'
+LOCK = '2f9aa871adb123906efc8e828544e6be1abbba0b292156d4d3f1b2dcd2062420'
 
 def require(ok, why):
     if not ok:

@@ -57,4 +57,4 @@ Archive paths below are relative to the extracted research-16.zip. Study numbers
 
 ## Credit
 
-Isaac Dalla-Fontana directed the research and provided the Mac. Dot and Astra handoffs retain their individual notices, model reports and uncertainty. OpenAI Codex (GPT-6, exact serving snapshot and effort unavailable) integrated and screened S16 and prepared this edition. See s10/package/NOTICE.md for the standalone ARM work, upstream authors and input credits. Preserve source notices and separate AV1 licences and patent terms. No model ranking or claim of independent review.
+ijdf directed the research and provided the Mac. Dot and Astra handoffs retain their individual notices, model reports and uncertainty. OpenAI Codex (GPT-6, exact serving snapshot and effort unavailable) integrated and screened S16 and prepared this edition. See s10/package/NOTICE.md for the standalone ARM work, upstream authors and input credits. Preserve source notices and separate AV1 licences and patent terms. No model ranking or claim of independent review.
