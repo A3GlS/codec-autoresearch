@@ -1,0 +1,10 @@
+parent
+slices=1 at (0,64): expected 64 got 0
+slices=2 at (0,0): expected 0 got 1
+exit 1
+weight
+Weighted rows: 12416 comparisons passed
+exit 0
+head
+Weighted rows: 12416 comparisons passed
+exit 0

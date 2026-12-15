@@ -1,6 +1,20 @@
 # Codec Autoresearch
 
+We test small changes to existing encoders that could save computing time or improve picture quality on devices people already own. We publish failures alongside promising results. This is an open research project for codec developers, independent replicators and people working with coding agents.
+
+**[Run a bounded experiment](PROGRAM.md) · [Pick a task](https://github.com/ijdf/codec-autoresearch/issues) · [Contribution and credit](CONTRIBUTING.md)**
+
 ## Latest research
+
+[**S15 · A one-row x265 regression test**](S15.md) — On Apple Silicon we reproduced an unexpected dependency on temporary pixel values and confirmed that xiujunwang-dev’s [PR #1062](https://github.com/Multicorewareinc/x265/pull/1062) removed it in the tested cases. Includes 108 production encodes, 24 diagnostic runs and a proposed standalone test. **Linux replication wanted.**
+
+Check the saved evidence locally with Python 3. No network or native build required after cloning.
+
+```sh
+python3 verify_s15.py
+python3 verify_s09.py
+```
+
 
 [**S09 · ARM and x86 edge statistics**](S09.md) — On one M3 Max, four routines took 12–28% less time in grouped tests. Whole-encoder timing was inconclusive. A separate AVX2 patch reduced elapsed time by 11.92% on one 96-frame, single-core virtual-machine test. Physical replication is open.
 
