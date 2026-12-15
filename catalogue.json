@@ -1,0 +1,1449 @@
+{
+  "hypotheses": [
+    {
+      "anchors": [
+        {
+          "line": 1777,
+          "line_sha256": "28964099e9ac50cb2ae6f84cdadfba9a2c77e37605e76638828b8cf5585b01d3",
+          "path": "source/encoder/motion.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/motion.cpp#L1777"
+        },
+        {
+          "line": 363,
+          "line_sha256": "83b1a2dedbd6fd1e458d4b636596070ffe3d1f71394dd0eefa00bb2d788e2b26",
+          "path": "source/common/ipfilter.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/ipfilter.cpp#L363"
+        },
+        {
+          "line": 641,
+          "line_sha256": "f5b5284dcee5e0f0824312c08418b8931c17f7631602f98ab3acd45a0af150e9",
+          "path": "source/common/x86/asm-primitives.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/x86/asm-primitives.cpp#L641"
+        }
+      ],
+      "codec": "x265",
+      "id": "X01",
+      "knobs": {
+        "block": [
+          "8",
+          "16",
+          "32"
+        ],
+        "reuse": [
+          "two-row",
+          "small-ring"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Log reference generation, integer x/y, x phase, y phase and exact overlap at each subpel call. Cache only unrounded short rows after the first pass. Keep the same vertical shift, clipping, weighting shortcut and edge extension.",
+      "name": "Share horizontal intermediates across adjacent vertical phases",
+      "next_priority": 2,
+      "priority_in_track": 1,
+      "profile_window": "taps2d",
+      "prototype_units": 4,
+      "stage": "profile",
+      "stop_or_challenge": "Reject if key collisions, shifted padding overread, or low reuse after accounting for row-copy bytes. Count actual horizontal rows avoided not candidate MVs."
+    },
+    {
+      "anchors": [
+        {
+          "line": 397,
+          "line_sha256": "df8cb02ea302c5aca591ddd069c96b60c1673e50cbb5a3a1827552099ba42ade",
+          "path": "source/common/quant.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/quant.cpp#L397"
+        },
+        {
+          "line": 464,
+          "line_sha256": "0a2e8c9e15ae01b09a7bec6350f91b68f0f5bf26171e804684bc37d73ff42095",
+          "path": "source/common/pixel.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/pixel.cpp#L464"
+        },
+        {
+          "line": 666,
+          "line_sha256": "c9cd46a35e6c89d69db528d1794727670f996e8ce3d88783bd5dc84ed3b55aa1",
+          "path": "source/common/dct.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/dct.cpp#L666"
+        }
+      ],
+      "codec": "x265",
+      "evidence": "S11Z: exact all-zero 16/32 bypass missed 20% of all forward calls on two cells. No retuning.",
+      "id": "X02",
+      "knobs": {
+        "block": [
+          "16",
+          "32"
+        ],
+        "residual-proof": [
+          "producer-or",
+          "recheck"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "OR non-zero residual lanes while the caller already writes them. For exact all-zero, bypass DCT and quant with fully cleared output and correct numSig. Start with no TQ bypass, no transform skip, no RDOQ, no denoise and no DST.",
+      "name": "Zero-residual certificate before forward transform",
+      "next_priority": null,
+      "priority_in_track": 2,
+      "profile_window": "forward",
+      "prototype_units": 3,
+      "stage": "retire",
+      "stop_or_challenge": "Reject if flags suppress coverage or m_nr counters, scratch liveness, private caches or coefficient storage differ. Measure OR overhead on noisy motion."
+    },
+    {
+      "anchors": [
+        {
+          "line": 2252,
+          "line_sha256": "943fdeb97aea0f0a0544e56e3d9c0d5045ae05603be95442c7055fbaa5eda4d8",
+          "path": "source/encoder/entropy.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/entropy.cpp#L2252"
+        },
+        {
+          "line": 247,
+          "line_sha256": "cf17c20ea3b57cf10287c38d1b862fc659bf5dcef655bd8963241ff43d309e1a",
+          "path": "source/common/quant.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/quant.cpp#L247"
+        },
+        {
+          "line": 459,
+          "line_sha256": "9bd634c9854a361a2e686685050574c9f6053d356ad2384aa7f80a168592469c",
+          "path": "source/common/quant.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/quant.cpp#L459"
+        }
+      ],
+      "codec": "x265",
+      "id": "X03",
+      "knobs": {
+        "metadata": [
+          "count",
+          "count-mask"
+        ],
+        "scope": [
+          "single-tu",
+          "owner-buffer"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "After the last coefficient mutation carry the exact nonzero count and optionally a scan-ordered 4x4 group presence mask. Eliminate recount or redundant scan work. Invalidate on reuse, sign hiding, plane switch or copy.",
+      "name": "Pass a final significance certificate into coefficient coding",
+      "next_priority": 5,
+      "priority_in_track": 3,
+      "profile_window": "coeff",
+      "prototype_units": 3,
+      "stage": "profile",
+      "stop_or_challenge": "Check last position, flags, signs, CABAC state and bytes; reject stale metadata, non-beneficial copies or a slower scan at small TU sizes."
+    },
+    {
+      "anchors": [
+        {
+          "line": 721,
+          "line_sha256": "3b8ccbd3c52a81100924921fc87d2d9eb64c74e6b601dd46868921dc5bb8ad89",
+          "path": "source/common/pixel.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/pixel.cpp#L721"
+        },
+        {
+          "line": 5498,
+          "line_sha256": "39c3a72d13301b39eca8aa80f82393ac931ffd93d7190c600b9979e7fe53a769",
+          "path": "source/encoder/search.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/search.cpp#L5498"
+        }
+      ],
+      "codec": "x265",
+      "id": "X04",
+      "knobs": {
+        "cache": [
+          "ctu8",
+          "tu-local"
+        ],
+        "version": [
+          "tagged",
+          "direct"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Separate source and reconstruction in repeated psy-RD calls. Cache each source 8x8 AC contribution exactly once per source generation; preserve the per-tile absolute difference before any aggregate.",
+      "name": "Memoise immutable source AC energy, not reconstructed energy",
+      "next_priority": 8,
+      "priority_in_track": 4,
+      "profile_window": "psy",
+      "prototype_units": 2,
+      "stage": "profile",
+      "stop_or_challenge": "Reject if the dispatched SIMD path cannot reuse source data, integer normalisation differs, 4x4 enters the wrong path or extra traffic dominates."
+    },
+    {
+      "anchors": [
+        {
+          "line": 1777,
+          "line_sha256": "28964099e9ac50cb2ae6f84cdadfba9a2c77e37605e76638828b8cf5585b01d3",
+          "path": "source/encoder/motion.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/motion.cpp#L1777"
+        },
+        {
+          "line": 1750,
+          "line_sha256": "a0b2beb41bcb0d55c19776ca66b4b1b0f7684a50373ffd8523c01db5a2bc9c1d",
+          "path": "source/encoder/motion.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/motion.cpp#L1750"
+        },
+        {
+          "line": 320,
+          "line_sha256": "143631063c0ddb8786bb6d69ce9188844cb69d4b133c69d6093c3fcebe316d01",
+          "path": "source/common/ipfilter.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/ipfilter.cpp#L320"
+        }
+      ],
+      "codec": "x265",
+      "id": "X05",
+      "knobs": {
+        "block": [
+          "8",
+          "16"
+        ],
+        "cmp": [
+          "sad",
+          "satd"
+        ],
+        "phase": [
+          "h",
+          "v",
+          "hv"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Pass rounded/clipped rows directly to an exact comparison kernel; accumulate SATD only in the stock sub-block order. Avoid materialising and rereading a complete prediction for ME-only comparisons.",
+      "name": "Fuse final interpolation with local distortion accumulation",
+      "next_priority": 1,
+      "priority_in_track": 5,
+      "profile_window": "luma-compare",
+      "prototype_units": 4,
+      "stage": "profile",
+      "stop_or_challenge": "Require identical negative-shift, clipping, edge and weighted-reference behaviour. Reject if register spills, ISA fallback or code-size growth defeat the buffer saving."
+    },
+    {
+      "anchors": [
+        {
+          "line": 1774,
+          "line_sha256": "1443432834b617b37000cc4c362b9e1536bcbb3cee9bef8fceb26ac6524dc535",
+          "path": "source/encoder/sao.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/sao.cpp#L1774"
+        },
+        {
+          "line": 3631,
+          "line_sha256": "726e0b975ba094b2d6c699d67a97b86bbc336210eb0336f68b876323607d5f88",
+          "path": "source/common/x86/asm-primitives.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/x86/asm-primitives.cpp#L3631"
+        }
+      ],
+      "codec": "x265",
+      "id": "X06",
+      "knobs": {
+        "banks": [
+          "2",
+          "4",
+          "8"
+        ],
+        "layout": [
+          "paired",
+          "split"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Partition increments by x residue into disjoint 32-bin sum/count banks. Fold once per block into existing nonzero totals. Compare to active C scalar dispatch, test a constant-image single-band specialisation.",
+      "name": "Break band-offset write dependencies with short private histograms",
+      "next_priority": 9,
+      "priority_in_track": 6,
+      "profile_window": "bo",
+      "prototype_units": 2,
+      "stage": "profile",
+      "stop_or_challenge": "Use wide signed sums, odd sizes and sentinel bins. Reject if zeroing and folding dominate or a newer ISA already accelerates the active route."
+    },
+    {
+      "anchors": [
+        {
+          "line": 533,
+          "line_sha256": "9ac83d48535a76a3c185cc079ecb4ad77bdf79d2552f5fd13358b08fbf1bf5e2",
+          "path": "source/common/quant.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/quant.cpp#L533"
+        },
+        {
+          "line": 575,
+          "line_sha256": "db36dce827ed2c59eac011f1fe3dd4e3c348c76def037c2f26fe4f71a93e393e",
+          "path": "source/common/quant.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/quant.cpp#L575"
+        }
+      ],
+      "codec": "x265",
+      "id": "X07",
+      "knobs": {
+        "kernel": [
+          "dc-dequant",
+          "sparse-columns"
+        ],
+        "size": [
+          "16",
+          "32"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Stock already skips IDCT for DC-only. First target just exact dequant of the one DC coefficient under a validated scale/shift; later specialise nonempty columns of the inverse pass.",
+      "name": "Move the existing DC shortcut before full dequantisation",
+      "next_priority": 10,
+      "priority_in_track": 7,
+      "profile_window": "inverse",
+      "prototype_units": 2,
+      "stage": "profile",
+      "stop_or_challenge": "Preserve clipping, scaled quant, negative rounding, bypass and DST. Treat the IDCT share as a generous envelope only, never credit a DC block with avoiding an IDCT it never ran."
+    },
+    {
+      "anchors": [
+        {
+          "line": 2882,
+          "line_sha256": "920bdd6eaa2fc1445ca0b56078b357e5597c89ce432dcf525eda465db2423498",
+          "path": "source/encoder/entropy.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/entropy.cpp#L2882"
+        },
+        {
+          "line": 2252,
+          "line_sha256": "943fdeb97aea0f0a0544e56e3d9c0d5045ae05603be95442c7055fbaa5eda4d8",
+          "path": "source/encoder/entropy.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/entropy.cpp#L2252"
+        }
+      ],
+      "codec": "x265",
+      "id": "X08",
+      "knobs": {
+        "packing": [
+          "state-cost",
+          "split"
+        ],
+        "scope": [
+          "estimator",
+          "estimator-inline"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "For estimator only, precompute one packed entry indexed by original state and bin. Apply the same state transition and fractional increment exactly. Do not alter final arithmetic coding.",
+      "name": "Combine CABAC successor and fractional-cost reads",
+      "next_priority": 11,
+      "priority_in_track": 8,
+      "profile_window": "bins",
+      "prototype_units": 3,
+      "stage": "profile",
+      "stop_or_challenge": "Exhaust all legal states and long mixed traces. Reject if packed width, signed promotion, overflow, side effects or realistic timings fail."
+    },
+    {
+      "anchors": [
+        {
+          "line": 1806,
+          "line_sha256": "0347cc1ff0404a84b8b2bbfb0cf6e18f2914ca95f5bc809e405167d72cf28b28",
+          "path": "source/common/cudata.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/cudata.cpp#L1806"
+        },
+        {
+          "line": 2126,
+          "line_sha256": "302ed5d28596f37b53efb5bb598f1f19ca6afdb7bbdac55bd283cf2fa0cc1d06",
+          "path": "source/common/cudata.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/cudata.cpp#L2126"
+        },
+        {
+          "line": 2612,
+          "line_sha256": "288e0c6621f2209e6746b878ecfa7c47d3dc214f2f6ef068ebf96eaa9fff67a3",
+          "path": "source/encoder/search.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/search.cpp#L2612"
+        }
+      ],
+      "codec": "x265",
+      "id": "X09",
+      "knobs": {
+        "key": [
+          "poc-pair",
+          "ref-list"
+        ],
+        "life": [
+          "pu",
+          "ctu"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Compute repeated scaled-MV factors once per POC pair and reuse in the same picture/PU. Retain all candidate generation, clipping and original duplicate handling.",
+      "name": "Cache reference scaling factors, not neighbour vectors",
+      "next_priority": 12,
+      "priority_in_track": 9,
+      "profile_window": "pmv",
+      "prototype_units": 3,
+      "stage": "profile",
+      "stop_or_challenge": "Trace actual repeated factors. Reject unless signed POC distance, long-term reference treatment, list order and first-winner semantics are identical across B frames."
+    },
+    {
+      "anchors": [
+        {
+          "line": 751,
+          "line_sha256": "1e3a9b3097aba901990aec77bbc19d2a966d4512ce368b1e7dd0b25f04ab51b2",
+          "path": "source/common/predict.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/predict.cpp#L751"
+        },
+        {
+          "line": 698,
+          "line_sha256": "d9abbc3cb5e087295c479aea37354af509fde36a7a6f2c8c6913aebe6c1e74b6",
+          "path": "source/common/predict.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/predict.cpp#L698"
+        },
+        {
+          "line": 647,
+          "line_sha256": "0e76952ab44aea472426d65c299da335bd10c5c4b5a628a021387ec088de3f8a",
+          "path": "source/encoder/search.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/search.cpp#L647"
+        }
+      ],
+      "codec": "x265",
+      "id": "X10",
+      "knobs": {
+        "buffer": [
+          "raw",
+          "raw-filtered"
+        ],
+        "epoch": [
+          "tu",
+          "recon-row"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Cache the assembled neighbour vector for identical reconstruction epoch, location, size, availability and plane. Maintain separate filtered/unfiltered views and invalidate after any reconstruction update.",
+      "name": "Version intra reference borders across mode trials",
+      "next_priority": 13,
+      "priority_in_track": 10,
+      "profile_window": "intra-ref",
+      "prototype_units": 2,
+      "stage": "profile",
+      "stop_or_challenge": "Reject unless collisions are structurally impossible; stratify by slice boundary, constrained intra prediction, luma/chroma and partial top/left availability."
+    },
+    {
+      "anchors": [
+        {
+          "line": 95,
+          "line_sha256": "733cf52de1d7d5d60e9620c55216d41f4a006aa2f6d28a123a08e9f9e376683b",
+          "path": "source/common/lowres.h",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/lowres.h#L95"
+        },
+        {
+          "line": 5074,
+          "line_sha256": "a1209a3f6fa67a87d127d2c4f1fe5ce75dbf6dafcf155fdda240a770280ce6f4",
+          "path": "source/encoder/slicetype.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/slicetype.cpp#L5074"
+        },
+        {
+          "line": 428,
+          "line_sha256": "1ff86ecd23ee43a345e185d8b9f168773a15742329a52a2c918cc980abf048bf",
+          "path": "source/common/x86/asm-primitives.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/x86/asm-primitives.cpp#L428"
+        }
+      ],
+      "codec": "x265",
+      "id": "X11",
+      "knobs": {
+        "isa": [
+          "avx2",
+          "neon"
+        ],
+        "metric": [
+          "sad",
+          "satd"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Trace actual odd-quarter calls and comp type. Preserve two-source rounding and the exact metric; reuse hpel samples in registers. Exclude unrelated avg calls from eligibility.",
+      "name": "Fuse 8x8 half-plane average and cost without temporary stores",
+      "next_priority": 3,
+      "priority_in_track": 11,
+      "profile_window": "avg8",
+      "prototype_units": 3,
+      "stage": "profile",
+      "stop_or_challenge": "Check negative vectors, HME and nonaligned strides; compare to S07 before coding. Stop if same implementation or no incremental route remains."
+    },
+    {
+      "anchors": [
+        {
+          "line": 923,
+          "line_sha256": "3a22f15dd095997b6a857576fbd9cc40869190d587b5c02a8578b42b8680d62f",
+          "path": "source/encoder/motion.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/motion.cpp#L923"
+        },
+        {
+          "line": 1063,
+          "line_sha256": "0f6187bbcba73c107816d8e5a7620c9ea506b6c38849d5376d5828eebbd366a6",
+          "path": "source/encoder/motion.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/motion.cpp#L1063"
+        },
+        {
+          "line": 1120,
+          "line_sha256": "5844420ec2e2f6ed3bcf20e3904470c5655c5c3ca7b254770ab9c7d8a03b8427",
+          "path": "source/encoder/motion.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/motion.cpp#L1120"
+        }
+      ],
+      "codec": "x265",
+      "id": "X12",
+      "knobs": {
+        "group": [
+          "3",
+          "4"
+        ],
+        "tile": [
+          "4",
+          "8"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Accumulate lower bounds in stock candidate groups. Skip a group only when no lane can win under its exact packed direction and MVCost tie rule. Preserve group semantics and visited order.",
+      "name": "Gate grouped integer motion probes with safe partial sums",
+      "next_priority": 4,
+      "priority_in_track": 12,
+      "profile_window": "fullpel",
+      "prototype_units": 4,
+      "stage": "profile",
+      "stop_or_challenge": "Check per-candidate trace, off-frame eligibility and shift domains. No changed tie decisions, including final zero-vector preference. Reject when unconditional SIMDised SAD wins."
+    },
+    {
+      "anchors": [
+        {
+          "line": 1930,
+          "line_sha256": "48903956388c6514b801401ea417a89b629a9d2fda8a91f218bcf6b0a6fc92bb",
+          "path": "source/encoder/entropy.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/entropy.cpp#L1930"
+        },
+        {
+          "line": 2816,
+          "line_sha256": "dee901ee11d313f51b9e820b43fe8ab2d1ca35ec84a93228ca38cb3f09db2fe9",
+          "path": "source/encoder/entropy.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/entropy.cpp#L2816"
+        },
+        {
+          "line": 2860,
+          "line_sha256": "561f97a91537f5a4ceebbc356d876c4b294bf70ac604559bc9d6b9e68a2806af",
+          "path": "source/encoder/entropy.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/entropy.cpp#L2860"
+        }
+      ],
+      "codec": "x265",
+      "id": "X13",
+      "knobs": {
+        "strategy": [
+          "dirty-mask",
+          "delta-log"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Measure modified bytes between trial modes, save only touched contexts and coder scalars if mutation density permits, with one dense fallback.",
+      "name": "Replace full entropy snapshots by exact touched-context replay",
+      "next_priority": 15,
+      "priority_in_track": 13,
+      "profile_window": "snapshots",
+      "prototype_units": 2,
+      "stage": "profile",
+      "stop_or_challenge": "Test nested restores, reset bits, buffered carry and arithmetic state. Reject when dirty tracking exceeds copy cost."
+    },
+    {
+      "anchors": [
+        {
+          "line": 729,
+          "line_sha256": "5c912a6a42a0bc0ad401cfbb7b36c55f5ca8101f5382960ef3720ab18b8759dd",
+          "path": "source/encoder/sao.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/sao.cpp#L729"
+        },
+        {
+          "line": 1792,
+          "line_sha256": "a1174abc5f0e4f7cab56ca7a6483e6a8f6914975cd403f029058dc663b0501e9",
+          "path": "source/encoder/sao.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/sao.cpp#L1792"
+        },
+        {
+          "line": 1859,
+          "line_sha256": "cbff8f2947f14f01d0560abfd1e1d31e0d1f503f308926f6f65683d0a78af446",
+          "path": "source/encoder/sao.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/sao.cpp#L1859"
+        }
+      ],
+      "codec": "x265",
+      "evidence": "S11T: 16x16 constant halo failed the 25% all-visit criterion on both screen cells.",
+      "id": "X14",
+      "knobs": {
+        "proof": [
+          "constant",
+          "all-direction-flat"
+        ],
+        "tile": [
+          "8",
+          "16"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Count subtiles whose one-pixel halo proves a constant; for these sum residuals once, retain BO and EO counts, and use a validated path elsewhere. Track touched cachelines, not just pixels.",
+      "name": "Classify exact flat subtiles instead of whole planes",
+      "next_priority": null,
+      "priority_in_track": 14,
+      "profile_window": "sao-stats",
+      "prototype_units": 4,
+      "stage": "retire",
+      "stop_or_challenge": "First an untimed geometry census. Do not reuse neighbours across deblock version changes; do not assume a hybrid beats S09 active kernels. This is an extension, not a rescue of the failed X15 threshold."
+    },
+    {
+      "anchors": [
+        {
+          "line": 729,
+          "line_sha256": "5c912a6a42a0bc0ad401cfbb7b36c55f5ca8101f5382960ef3720ab18b8759dd",
+          "path": "source/encoder/sao.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/sao.cpp#L729"
+        },
+        {
+          "line": 814,
+          "line_sha256": "11c549ed588082a522187cf6145727b30351bc4e910cad5362d72e4b1336ee7e",
+          "path": "source/encoder/sao.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/sao.cpp#L814"
+        },
+        {
+          "line": 879,
+          "line_sha256": "a319e0d917fe4aa54113ddb4df0fcfbd5ea511720f9f790d3c09602378082c55",
+          "path": "source/encoder/sao.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/sao.cpp#L879"
+        }
+      ],
+      "codec": "x265",
+      "evidence": "S11F: whole-plane constant halo failed 25% of all calls on both screen cells.",
+      "id": "X15",
+      "knobs": {
+        "scope": [
+          "interior"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Implement a halo test and one sum for all five interior histograms. See included S11F patch and differential build.",
+      "name": "Whole-plane exact SAO collapse on reconstructed plateaus",
+      "next_priority": null,
+      "priority_in_track": 15,
+      "profile_window": "sao-stats",
+      "prototype_units": 1,
+      "stage": "retire",
+      "stop_or_challenge": "A priori 25% of all plane calls on both GUI development cells. Failed; archive as a negative result. No retune and no timing."
+    },
+    {
+      "anchors": [
+        {
+          "line": 3358,
+          "line_sha256": "7be9de407d60099f281199ed7388d7385aadf531c2783e8cffd5fd226545f0a6",
+          "path": "source/encoder/analysis.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/analysis.cpp#L3358"
+        },
+        {
+          "line": 279,
+          "line_sha256": "3caa2bda20192ee54478082815536f7667d03d72f3abae845d8ec343a162b0be",
+          "path": "source/common/predict.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/predict.cpp#L279"
+        },
+        {
+          "line": 5086,
+          "line_sha256": "c70e0f46fafa2b4d1c3039d8d232c21f6f3faa22f5c077b2c7896cb2a3eac7e7",
+          "path": "source/encoder/search.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/search.cpp#L5086"
+        }
+      ],
+      "codec": "x265",
+      "id": "X16",
+      "knobs": {
+        "cache": [
+          "one",
+          "two"
+        ],
+        "proof": [
+          "equal-refs",
+          "equal-pixels"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Group only matching reference identity, both MVs, weights, rounding and block content. Compute expensive pixel error once; recompute candidate-specific syntax and rate in original order.",
+      "name": "Reuse prediction distortion across equivalent merge candidates",
+      "next_priority": 14,
+      "priority_in_track": 16,
+      "profile_window": "merge",
+      "prototype_units": 3,
+      "stage": "profile",
+      "stop_or_challenge": "Reject on differences in motion history, CABAC context, decision traces or WPP state. Narrow to a measured high-repeat site."
+    },
+    {
+      "anchors": [
+        {
+          "line": 1649,
+          "line_sha256": "d73b3b32f3d95c38ca20c39d4687520471aff7c4003bc3c403f9ee8cc4dc832c",
+          "path": "source/encoder/frameencoder.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/frameencoder.cpp#L1649"
+        },
+        {
+          "line": 1620,
+          "line_sha256": "4332b4a89c842c1fc13fabd70ea62ff97cd6c48f8c7733cafb7021c4ef870259",
+          "path": "source/encoder/frameencoder.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/frameencoder.cpp#L1620"
+        }
+      ],
+      "codec": "x265",
+      "id": "X17",
+      "knobs": {
+        "policy": [
+          "critical-row",
+          "worker-local"
+        ],
+        "pool": [
+          "2",
+          "4",
+          "8"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Instrument critical paths, queue waits, worker idleness and row progress before changing ready order. Preserve encode/filter, slice and VBV restart dependencies.",
+      "name": "Schedule ready WPP rows by measured dependency slack",
+      "next_priority": 6,
+      "priority_in_track": 17,
+      "profile_window": null,
+      "prototype_units": 3,
+      "stage": "trace",
+      "stop_or_challenge": "The serial profile cannot bound wall-time gains. Reject if output or rate control differs or contention counters do not improve on physical hardware."
+    },
+    {
+      "anchors": [
+        {
+          "line": 5498,
+          "line_sha256": "39c3a72d13301b39eca8aa80f82393ac931ffd93d7190c600b9979e7fe53a769",
+          "path": "source/encoder/search.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/search.cpp#L5498"
+        },
+        {
+          "line": 6209,
+          "line_sha256": "80b6e119d3ee82978d1c2928537ed6422cb0ffac06eb85798ca19d1b1ae42bbe",
+          "path": "source/encoder/search.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/search.cpp#L6209"
+        },
+        {
+          "line": 382,
+          "line_sha256": "1fa4f59349f7fe988e20f4b08110b9dae0a1c1d026ad2dced9e732f46f91eb91",
+          "path": "source/common/cudata.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/common/cudata.cpp#L382"
+        }
+      ],
+      "codec": "x265",
+      "id": "X18",
+      "knobs": {
+        "lifetime": [
+          "child",
+          "parent"
+        ],
+        "storage": [
+          "scratch",
+          "move"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Trace bytes copied and overwrite-before-read distance. Transfer ownership by index after child selection rather than eagerly copying coefficient and residual planes.",
+      "name": "Commit transform-tree scratch only for chosen descendants",
+      "next_priority": 7,
+      "priority_in_track": 18,
+      "profile_window": null,
+      "prototype_units": 4,
+      "stage": "trace",
+      "stop_or_challenge": "Prove scratch lifetime across sibling trials and rollback. Require load/store counter support; a CPU self sample of one caller is not a memory-system bound."
+    },
+    {
+      "anchors": [
+        {
+          "line": 237,
+          "line_sha256": "3dcfdf1be37d5a83ec16978b4f4642b2adb108fafea4fe4864599169b64b4612",
+          "path": "source/encoder/motion.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/motion.cpp#L237"
+        },
+        {
+          "line": 1750,
+          "line_sha256": "a0b2beb41bcb0d55c19776ca66b4b1b0f7684a50373ffd8523c01db5a2bc9c1d",
+          "path": "source/encoder/motion.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/motion.cpp#L1750"
+        },
+        {
+          "line": 1807,
+          "line_sha256": "e26c0bd04c05267027d7fee52cdcdca3b1dbe66b1ef879d7a542aa301650d207",
+          "path": "source/encoder/motion.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/motion.cpp#L1807"
+        }
+      ],
+      "codec": "x265",
+      "evidence": "Separate S11 chroma branch experiment. Reconcile its results before considering further work.",
+      "id": "X19",
+      "knobs": {
+        "guard": [
+          "luma",
+          "luma-cb"
+        ],
+        "site": [
+          "hpel",
+          "qpel"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "At a strict candidate site precompute the legal lower bound and omit chroma only if it cannot win. Include active subme greater than two; hold low subme as an inactive control.",
+      "name": "Prove luma-plus-rate loss before chroma work",
+      "next_priority": null,
+      "priority_in_track": 19,
+      "profile_window": null,
+      "prototype_units": 2,
+      "stage": "external",
+      "stop_or_challenge": "No copy to sites with different packed tie rules. At equal cost keep every site where ties favour the challenger. Coordinate with the separate motion-search implementation."
+    },
+    {
+      "anchors": [
+        {
+          "line": 728,
+          "line_sha256": "59cf2b312c3f662adc89a124de2eddd3628d28bfe1eb211f7ac847db50fd1950",
+          "path": "Source/Lib/Codec/enc_cdef.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/enc_cdef.c#L728"
+        },
+        {
+          "line": 801,
+          "line_sha256": "bd084a13d5810e8a8b375b722fca69248b76435e6215d6e12b83f46b656b67a4",
+          "path": "Source/Lib/Codec/enc_cdef.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/enc_cdef.c#L801"
+        },
+        {
+          "line": 1064,
+          "line_sha256": "bf8fdc0d9dc872d28e641f498aac6c466df14001fa83bb4beb48ab46bc9724b8",
+          "path": "Source/Lib/Codec/enc_cdef.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/enc_cdef.c#L1064"
+        }
+      ],
+      "codec": "svt",
+      "evidence": "S11A: 84% repeated calls on development clips, but <0.11% of total instrumented CPU spent in selector.",
+      "id": "A01",
+      "knobs": {
+        "key": [
+          "sorted-set"
+        ],
+        "scope": [
+          "single-finish"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Within a fixed biased MSE table use the unordered selected strength-pair set as the key. Reuse the stock-selected pair and objective on repeated states. Included implementation.",
+      "name": "Memoise repeated greedy CDEF choices within one frame",
+      "next_priority": null,
+      "priority_in_track": 1,
+      "profile_window": null,
+      "prototype_units": 2,
+      "stage": "retire",
+      "stop_or_challenge": "Check all hits against dispatched stock. Count selector calls, filtered blocks, strengths and bypassed frames. No AV1 time inferred from x265."
+    },
+    {
+      "anchors": [
+        {
+          "line": 728,
+          "line_sha256": "59cf2b312c3f662adc89a124de2eddd3628d28bfe1eb211f7ac847db50fd1950",
+          "path": "Source/Lib/Codec/enc_cdef.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/enc_cdef.c#L728"
+        },
+        {
+          "line": 818,
+          "line_sha256": "08448e39b219ce1f13c3be3c6f645093a4ca0028a60dc4334735ebe74722efb5",
+          "path": "Source/Lib/Codec/enc_cdef.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/enc_cdef.c#L818"
+        }
+      ],
+      "codec": "svt",
+      "evidence": "Same selector as A01. Need an independently profiled configuration with material cost.",
+      "id": "A02",
+      "knobs": {
+        "method": [
+          "separable"
+        ],
+        "size": [
+          "small",
+          "large"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Without existing choices minimise sum of Y and UV errors independently over their Cartesian product; preserve the first ties. Evaluate only after A01 because this initial state repeats.",
+      "name": "Factor the no-prior-strength CDEF minimisation",
+      "next_priority": null,
+      "priority_in_track": 2,
+      "profile_window": null,
+      "prototype_units": 2,
+      "stage": "paused",
+      "stop_or_challenge": "Prove sentinel ranges and absence of overflow, include zero blocks and nonzero start. Do not add savings from states already cached."
+    },
+    {
+      "anchors": [
+        {
+          "line": 728,
+          "line_sha256": "59cf2b312c3f662adc89a124de2eddd3628d28bfe1eb211f7ac847db50fd1950",
+          "path": "Source/Lib/Codec/enc_cdef.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/enc_cdef.c#L728"
+        },
+        {
+          "line": 801,
+          "line_sha256": "bd084a13d5810e8a8b375b722fca69248b76435e6215d6e12b83f46b656b67a4",
+          "path": "Source/Lib/Codec/enc_cdef.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/enc_cdef.c#L801"
+        }
+      ],
+      "codec": "svt",
+      "evidence": "Same selector as A01. Need an independently profiled configuration with material cost.",
+      "id": "A03",
+      "knobs": {
+        "path": [
+          "lower-bound",
+          "sparse-gain"
+        ],
+        "threshold": [
+          "4",
+          "8",
+          "16"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "For each block accumulate a common incumbent then only strictly positive improvements max(0,B-Y-U). If minY+minU reaches B all pairs tie for that block. Maintain original final scan order.",
+      "name": "CDEF objective as sparse gains over the incumbent",
+      "next_priority": null,
+      "priority_in_track": 3,
+      "profile_window": null,
+      "prototype_units": 3,
+      "stage": "paused",
+      "stop_or_challenge": "Only after profiling remaining misses. Check exact 64-bit ranges and the minimum-reduction order; compare with AVX2 already evaluating four chroma choices at once."
+    },
+    {
+      "anchors": [
+        {
+          "line": 4674,
+          "line_sha256": "965bcb92234134923bb5fd137af7f6211624a8f3ba75619c03b02ebf0d51694c",
+          "path": "Source/Lib/Codec/product_coding_loop.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/product_coding_loop.c#L4674"
+        },
+        {
+          "line": 4706,
+          "line_sha256": "903be11a32eb397d3e37272618261c89204381c377619491a10027fe1fd82e9b",
+          "path": "Source/Lib/Codec/product_coding_loop.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/product_coding_loop.c#L4706"
+        },
+        {
+          "line": 5887,
+          "line_sha256": "aa322db05dbe3f77cef9531103bba060206175f987da151a0861aceadab0709d",
+          "path": "Source/Lib/Codec/product_coding_loop.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/product_coding_loop.c#L5887"
+        }
+      ],
+      "codec": "svt",
+      "id": "A04",
+      "knobs": {
+        "proof": [
+          "buffer-version",
+          "residual-equality"
+        ],
+        "type": [
+          "single",
+          "second-most"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Stock already reuses DCT_DCT. Record repeated residuals across mode stages for one additional transform type; keep shape, subsampling, bit depth, size and energy fixed.",
+      "name": "Extend existing transform reuse by ownership epoch",
+      "next_priority": 1,
+      "priority_in_track": 4,
+      "profile_window": null,
+      "prototype_units": 3,
+      "stage": "trace",
+      "stop_or_challenge": "Use the upstream debug-recompute pattern. Reject if matched types are rare, buffer identity changes silently, or extra coefficient storage drives misses."
+    },
+    {
+      "anchors": [
+        {
+          "line": 1928,
+          "line_sha256": "1c0d5ada8fb96a2f3ff626eb9eb6e1475880d64e770ab027a2f29776b6c85ef3",
+          "path": "Source/Lib/Codec/motion_estimation.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/motion_estimation.c#L1928"
+        },
+        {
+          "line": 2067,
+          "line_sha256": "f413e9ce3e0762f1d133734986a2dc41dde25ab269afd6c049be1644ae38d2a5",
+          "path": "Source/Lib/Codec/motion_estimation.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/motion_estimation.c#L2067"
+        },
+        {
+          "line": 2121,
+          "line_sha256": "5d4e182e54ddcea7c8964877d529ca4b03680863cd26d151db729b2b9fa2c6e9",
+          "path": "Source/Lib/Codec/motion_estimation.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/motion_estimation.c#L2121"
+        }
+      ],
+      "codec": "svt",
+      "id": "A05",
+      "knobs": {
+        "trace": [
+          "one-ref",
+          "all-refs"
+        ],
+        "window": [
+          "horizontal",
+          "full"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "SVT has level-one window subtraction. At the next level, capture duplicate positions per block and reference, then share exact distortion only when geometry, sample phase and penalty match.",
+      "name": "Move overlap accounting beyond existing level-one HME",
+      "next_priority": 2,
+      "priority_in_track": 5,
+      "profile_window": null,
+      "prototype_units": 3,
+      "stage": "trace",
+      "stop_or_challenge": "No changes to per-region winners or later centre choice. Stop if overlaps are already absent. Verify raster ties and scaled references."
+    },
+    {
+      "anchors": [
+        {
+          "line": 1442,
+          "line_sha256": "843d0b669d6540fe9396480610b2212db1c87d29f697ff31f094753446d8ca2a",
+          "path": "Source/Lib/Codec/temporal_filtering.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/temporal_filtering.c#L1442"
+        },
+        {
+          "line": 1551,
+          "line_sha256": "ca37d2b4c713bc20027aedc0cdb001bb0a8ef39599103517f6f7b707b122e21f",
+          "path": "Source/Lib/Codec/temporal_filtering.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/temporal_filtering.c#L1551"
+        },
+        {
+          "line": 1691,
+          "line_sha256": "f675e0bd4c70d120d8ddea79f215a164b09926404be6e5a3e63916b9517fc42f",
+          "path": "Source/Lib/Codec/temporal_filtering.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/temporal_filtering.c#L1691"
+        }
+      ],
+      "codec": "svt",
+      "id": "A06",
+      "knobs": {
+        "bitdepth": [
+          "8",
+          "10"
+        ],
+        "key": [
+          "phase-row",
+          "exact-mv"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "After existing zero and threshold exits, trace repeated subpel calls. Cache horizontally filtered rows by effective coordinates, stride, filter, subsampling, reference identity and block size.",
+      "name": "Reuse temporal-filter prediction rows across refinement",
+      "next_priority": 3,
+      "priority_in_track": 6,
+      "profile_window": null,
+      "prototype_units": 3,
+      "stage": "trace",
+      "stop_or_challenge": "Verify central-point subsampling versus neighbour mode, prediction-buffer writes and block-level variance. Require output hashes and identical filtered pictures."
+    },
+    {
+      "anchors": [
+        {
+          "line": 301,
+          "line_sha256": "8f52a43a876199f8b62d526524ee025cb5cf715364bddca3c575accab5e6e9ce",
+          "path": "Source/Lib/Codec/restoration_pick.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/restoration_pick.c#L301"
+        },
+        {
+          "line": 324,
+          "line_sha256": "3885cf99a116d69e0e942cec3f885cd14aac7649e2f7862819ba580c2292d6aa",
+          "path": "Source/Lib/Codec/restoration_pick.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/restoration_pick.c#L324"
+        },
+        {
+          "line": 554,
+          "line_sha256": "5709cfecf9088e6fe8ac294abade549caf1585febca4e18304c32234c6ab55c9",
+          "path": "Source/Lib/Codec/restoration_pick.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/restoration_pick.c#L554"
+        }
+      ],
+      "codec": "svt",
+      "id": "A07",
+      "knobs": {
+        "limit": [
+          "4",
+          "8",
+          "16"
+        ],
+        "scope": [
+          "unit"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Trace xqd pairs per SGR parameter set while filtered buffers are unchanged, and replay exact integer errors on revisits. Retain mutation, clipping and local step order.",
+      "name": "Memoise repeated SG projection points during refinement",
+      "next_priority": 6,
+      "priority_in_track": 7,
+      "profile_window": null,
+      "prototype_units": 2,
+      "stage": "trace",
+      "stop_or_challenge": "Reject if the loop never revisits a point or the cache eliminates too little work on 8- and 10-bit material."
+    },
+    {
+      "anchors": [
+        {
+          "line": 821,
+          "line_sha256": "ef755fc854948daf488151eddee08a01ae20cf0789073870ddbfaa832435055b",
+          "path": "Source/Lib/Codec/full_loop.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/full_loop.c#L821"
+        },
+        {
+          "line": 1171,
+          "line_sha256": "29b4ea6b6ef4e5c247328933a9520a548b555c103da722c7f4bd1caa8ab714d8",
+          "path": "Source/Lib/Codec/full_loop.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/full_loop.c#L1171"
+        },
+        {
+          "line": 1700,
+          "line_sha256": "7eb3ff97d553914a150292714c9d3bcde2ac5f6a30612a956cb836887e04cb71",
+          "path": "Source/Lib/Codec/full_loop.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/full_loop.c#L1700"
+        }
+      ],
+      "codec": "svt",
+      "id": "A08",
+      "knobs": {
+        "group": [
+          "16",
+          "32"
+        ],
+        "sideband": [
+          "run-list",
+          "bitset"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Instrument the existing zero-run shortcut; add metadata only for sparse scans that still walk many zero groups. Keep EOB, neighbour nonzero contexts and dequant updates live.",
+      "name": "Carry final significance groups into AV1 coefficient optimisation",
+      "next_priority": 4,
+      "priority_in_track": 8,
+      "profile_window": null,
+      "prototype_units": 3,
+      "stage": "trace",
+      "stop_or_challenge": "Reject stale metadata or surviving work below profiler noise. Test scan changes, coefficient shaving, rectangular transforms and quant matrices."
+    },
+    {
+      "anchors": [
+        {
+          "line": 244,
+          "line_sha256": "5fcb8d7709d0df40dc716849b6b274a85da076077031f671eae32ebe7dee4d4d",
+          "path": "Source/Lib/Codec/enc_dec_process.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/enc_dec_process.c#L244"
+        },
+        {
+          "line": 71,
+          "line_sha256": "3d1e436fa7378947c2d9a042f72874a358ab1da8d8e25022df0f4567fc2778a4",
+          "path": "Source/Lib/Codec/enc_dec_segments.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/enc_dec_segments.c#L71"
+        }
+      ],
+      "codec": "svt",
+      "id": "A09",
+      "knobs": {
+        "parallelism": [
+          "2",
+          "4"
+        ],
+        "policy": [
+          "owner-local",
+          "critical-next"
+        ]
+      },
+      "lane": "exact",
+      "mechanism": "Measure per-row mutex wait, scheduler wakeups and worker idle gaps. Prefer a ready adjacent segment only if the same dependency DAG, bitstream and filter order are retained.",
+      "name": "Reduce segment hand-offs and contention",
+      "next_priority": 5,
+      "priority_in_track": 9,
+      "profile_window": null,
+      "prototype_units": 4,
+      "stage": "trace",
+      "stop_or_challenge": "No timing on shared guests. Check repeated encodes with tile and hierarchical GOP variations. Reject changed bytes even if quality metrics look equal."
+    },
+    {
+      "anchors": [
+        {
+          "line": 8016,
+          "line_sha256": "30138bcfd4eaa2972fb712b946ff1cc2e115ca600fab9dd04924e051fa6f1513",
+          "path": "Source/Lib/Codec/product_coding_loop.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/product_coding_loop.c#L8016"
+        },
+        {
+          "line": 8083,
+          "line_sha256": "71720a9cb962a6ccbbf88c4423e19682a6d5fcc9ea6d5424fb43e0e3b4b03efa",
+          "path": "Source/Lib/Codec/product_coding_loop.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/product_coding_loop.c#L8083"
+        },
+        {
+          "line": 8164,
+          "line_sha256": "5b019cb2d65743330af49c2f6974f62d74063476df8c4fb15ab1432f6a91e749",
+          "path": "Source/Lib/Codec/product_coding_loop.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/product_coding_loop.c#L8164"
+        }
+      ],
+      "codec": "svt",
+      "id": "Q01",
+      "knobs": {
+        "feature": [
+          "margin",
+          "margin-motion"
+        ],
+        "quantile": [
+          "0.95",
+          "0.99"
+        ]
+      },
+      "lane": "quality-changing",
+      "mechanism": "Log the final winner and near-miss RD after each stock stage. Fit a small table of safe survivor counts by stage, temporal layer, motion and margin. Revert to stock for unseen bins.",
+      "name": "Learn regret caps for stage candidate budgets",
+      "next_priority": 1,
+      "priority_in_track": 1,
+      "profile_window": null,
+      "prototype_units": 3,
+      "stage": "rd-only",
+      "stop_or_challenge": "Different bytes expected. Evaluate against adjacent stock presets at common quality. Report loss tails for text, animation, grain and fades; reject if any protected class violates its budget."
+    },
+    {
+      "anchors": [
+        {
+          "line": 3064,
+          "line_sha256": "6915ea1cc99df57f9d09a1bdcbd5fd47563b5200874004f1a49987fe75e6947d",
+          "path": "Source/Lib/Codec/product_coding_loop.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/product_coding_loop.c#L3064"
+        },
+        {
+          "line": 9621,
+          "line_sha256": "95442a541a9909b0fb1104118fcd691ec669c1f32e7668c031378c5b31ff7c5e",
+          "path": "Source/Lib/Codec/product_coding_loop.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/product_coding_loop.c#L9621"
+        }
+      ],
+      "codec": "svt",
+      "id": "Q02",
+      "knobs": {
+        "fallback": [
+          "low-confidence",
+          "scene-cut"
+        ],
+        "refs": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "lane": "quality-changing",
+      "mechanism": "Use measured single-reference margins, TPL context and distance to gate later reference tests rather than a fixed list size. Preserve full search for fades, rapid cuts and disocclusions.",
+      "name": "Spend reference search only on uncertain blocks",
+      "next_priority": 3,
+      "priority_in_track": 2,
+      "profile_window": null,
+      "prototype_units": 3,
+      "stage": "rd-only",
+      "stop_or_challenge": "Require source-held-out validation, worst one-second losses and temporal stability. No tuning on test material, no conflation with exact memoisation."
+    },
+    {
+      "anchors": [
+        {
+          "line": 4706,
+          "line_sha256": "903be11a32eb397d3e37272618261c89204381c377619491a10027fe1fd82e9b",
+          "path": "Source/Lib/Codec/product_coding_loop.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/product_coding_loop.c#L4706"
+        },
+        {
+          "line": 5523,
+          "line_sha256": "8d48e1d073e5f2ddc8d0743a67f69d04c20d69e94902c61fc0785567f3b70008",
+          "path": "Source/Lib/Codec/product_coding_loop.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/product_coding_loop.c#L5523"
+        }
+      ],
+      "codec": "svt",
+      "id": "Q03",
+      "knobs": {
+        "budget": [
+          "2",
+          "4",
+          "6"
+        ],
+        "content": [
+          "screen",
+          "natural"
+        ]
+      },
+      "lane": "quality-changing",
+      "mechanism": "Fit directional transform candidate order and stopping thresholds on training data only. Keep a full-search escape on high-frequency edges and unreliable classification.",
+      "name": "Residual-shape transform budgets",
+      "next_priority": 2,
+      "priority_in_track": 3,
+      "profile_window": null,
+      "prototype_units": 4,
+      "stage": "rd-only",
+      "stop_or_challenge": "Check no visible text ringing, no chroma loss, BD-rate and decoder cost versus the stock frontier. Report episode-level misses, not frame-count-weighted averages."
+    },
+    {
+      "anchors": [
+        {
+          "line": 152,
+          "line_sha256": "3184f8419a5c6f0aea697f3c47d6353a4b6eebbf9b18f95ddb0209b0462af50e",
+          "path": "Source/Lib/Codec/temporal_filtering.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/temporal_filtering.c#L152"
+        },
+        {
+          "line": 1551,
+          "line_sha256": "ca37d2b4c713bc20027aedc0cdb001bb0a8ef39599103517f6f7b707b122e21f",
+          "path": "Source/Lib/Codec/temporal_filtering.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/temporal_filtering.c#L1551"
+        },
+        {
+          "line": 2620,
+          "line_sha256": "9b7b2023a72d4b6622032fc800ce1004d38f7b6f0d8c0c4e13e7d96bb10ebebf",
+          "path": "Source/Lib/Codec/temporal_filtering.c",
+          "url": "https://github.com/AOMediaCodec/SVT-AV1/blob/462771f87694e959cc1d3f9addde23d7015662e3/Source/Lib/Codec/temporal_filtering.c#L2620"
+        }
+      ],
+      "codec": "svt",
+      "id": "Q04",
+      "knobs": {
+        "block": [
+          "16",
+          "32"
+        ],
+        "gate": [
+          "flow-confidence",
+          "noise-motion"
+        ]
+      },
+      "lane": "quality-changing",
+      "mechanism": "Allocate precision and hierarchy depth by motion uncertainty and noise, retaining stock settings on scene changes and low-confidence regions.",
+      "name": "Motion-aware temporal-filter spend",
+      "next_priority": 4,
+      "priority_in_track": 4,
+      "profile_window": null,
+      "prototype_units": 3,
+      "stage": "rd-only",
+      "stop_or_challenge": "Check pumping, temporal grain, ghost trails, high-motion occlusions, objective rate curves and manual blind viewing. Never let VMAF alone overrule temporal artefacts."
+    },
+    {
+      "anchors": [
+        {
+          "line": 4167,
+          "line_sha256": "904ce6528cda52c62c546149bde965a3c50c60ceb660a778a10c84606156c367",
+          "path": "source/encoder/analysis.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/analysis.cpp#L4167"
+        },
+        {
+          "line": 4220,
+          "line_sha256": "edaf8ed6d53b2f51318be7a29c4273b53a0ddfa8823b52c0698e5df5a8851038",
+          "path": "source/encoder/analysis.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/analysis.cpp#L4220"
+        },
+        {
+          "line": 5498,
+          "line_sha256": "39c3a72d13301b39eca8aa80f82393ac931ffd93d7190c600b9979e7fe53a769",
+          "path": "source/encoder/search.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/search.cpp#L5498"
+        }
+      ],
+      "codec": "x265",
+      "id": "Q05",
+      "knobs": {
+        "budget": [
+          "0.90",
+          "0.75"
+        ],
+        "policy": [
+          "per-ctu",
+          "per-gop"
+        ]
+      },
+      "lane": "quality-changing",
+      "mechanism": "Use full-search shadow labels to estimate rare useful split probability. Preserve scene cut, subtitle and grain coverage with a default-stock fallback. Account for any classifier inference.",
+      "name": "Regret-limited x265 CU depth budget",
+      "next_priority": 5,
+      "priority_in_track": 5,
+      "profile_window": null,
+      "prototype_units": 4,
+      "stage": "rd-only",
+      "stop_or_challenge": "Match objective quality and bitrate intervals against neighbouring presets. Reject win from dropping hard clips, worse p95 latency, VBV failure or decoder regressions."
+    },
+    {
+      "anchors": [
+        {
+          "line": 509,
+          "line_sha256": "bc111ac369759b6c36d4acc365da4530c84541613d22b74654c1a22e0f78555d",
+          "path": "source/encoder/frameencoder.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/frameencoder.cpp#L509"
+        },
+        {
+          "line": 4277,
+          "line_sha256": "f4318f1139259a539d7023f0180e2ab92b2b3e127ec679584e96d8a1c51cadde",
+          "path": "source/encoder/analysis.cpp",
+          "url": "https://github.com/Multicorewareinc/x265/blob/8a37c0476b0399002f45c371bfafaea1c3176838/source/encoder/analysis.cpp#L4277"
+        }
+      ],
+      "codec": "x265",
+      "id": "Q06",
+      "knobs": {
+        "feedback": [
+          "budget",
+          "forecast"
+        ],
+        "level": [
+          "gop",
+          "frame"
+        ]
+      },
+      "lane": "quality-changing",
+      "mechanism": "Use already available content signals to send more search to reference frames and less to short-lived frames within one total budget. Compare against the best constant preset.",
+      "name": "Allocate fixed compute across a GOP, not evenly per frame",
+      "next_priority": 6,
+      "priority_in_track": 6,
+      "profile_window": null,
+      "prototype_units": 3,
+      "stage": "rd-only",
+      "stop_or_challenge": "Lock frame dependencies and latency budget. Report quality-vs-rate, average and worst-window misses, CPU and package joules separately."
+    }
+  ],
+  "legend": {
+    "knobs": "Candidate design choices, not encoder options. Cartesian combinations include discontinued designs.",
+    "next_priority": "Post-screen order per X/A/Q lane for tracing, not a speed ranking. Null means stop or await independent evidence.",
+    "priority_in_track": "Initial, before S11 mechanism tests. Lower first.",
+    "profile_window": "Stock x265 4.4 self symbols only. A null value is unknown, not zero.",
+    "prototype_units": "Ordinal effort assumed for portfolio screening; not hours, dollars or a compute entitlement."
+  },
+  "sources": {
+    "research": {
+      "archive_sha256": "dfbdcc74f478943850b5fe829fe4eed5fa862eed17fe53853345f47885d11d77",
+      "repository": "https://github.com/ijdf/codec-autoresearch",
+      "revision": "1e800f828cb88c95468a867f9d04dbb85a0c746e"
+    },
+    "svt": {
+      "archive_sha256": "ec1260d52c67d6e4284bc294e9afc32f2a3f9f4d6bbb1826d7b985c85024f2f0",
+      "repository": "https://github.com/AOMediaCodec/SVT-AV1",
+      "revision": "462771f87694e959cc1d3f9addde23d7015662e3",
+      "version": "4.3.1"
+    },
+    "x265": {
+      "archive_sha256": "7b02bde57ba05102dc2a1a77da66cfeb2500018b1494e39e986ac286596e03a0",
+      "repository": "https://github.com/Multicorewareinc/x265",
+      "revision": "8a37c0476b0399002f45c371bfafaea1c3176838",
+      "version": "4.4"
+    }
+  },
+  "windows": {
+    "avg8": "^x265_pixel_avg_8x8_|^x265_pixel_(?:satd|sad)_8x8_",
+    "bins": "^x265::Entropy::encodeBin\\(",
+    "bo": "^x265::saoCuStatsBO_c\\(",
+    "coeff": "^(?:x265_(?:count_nonzero_|scanPosLast_)|x265::Entropy::codeCoeffNxN\\()",
+    "forward": "^x265_(?:dct[0-9]|dst[0-9]|quant_)",
+    "fullpel": "^x265_pixel_sad_x[34]_",
+    "intra-ref": "^x265::Predict::fillReferenceSamples\\(",
+    "inverse": "^x265_(?:idct[0-9]|dequant_)",
+    "luma-compare": "^(?:x265_interp_8tap_|x265_pixel_satd_|x265_pixel_sad_[0-9])",
+    "merge": "^x265::(?:Analysis::checkMerge2Nx2N_rd0_4|Predict::predInterLumaPixel|Search::encodeResAndCalcRdSkipCU)\\(",
+    "pmv": "^x265::CUData::(?:getPMV|getIndirectPMV|scaleMvByPOCDist)\\(",
+    "psy": "^x265_psyCost_pp_",
+    "sao-stats": "^(?:x265_saoCuStatsE[0-3]_|x265::saoCuStatsBO_c\\()",
+    "snapshots": "^x265::Entropy::copy(?:From|ContextsFrom|State)\\(",
+    "taps2d": "^x265_interp_8tap_(?:horiz_ps|vert_sp)_"
+  }
+}
