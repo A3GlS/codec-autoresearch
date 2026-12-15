@@ -6,6 +6,7 @@ We test small changes to existing encoders that could save computing time or imp
 
 ## x265 contributions • 15 December 2026
 
+* **[Fewer multiplies, slower filter](S22.md)** — A DeepSeek proposal was exact but took 26–29% longer in two isolated ARM tests. Includes the failed controls from two other trials.
 * **[Three inputs for 42 filter mutations](S21.md)** — Run the ARM64 arithmetic checks without video. Includes separate 4K Main10 correctness evidence for draft #1084.
 
 * **[Weighted-row regression test](https://github.com/xiujunwang-dev/x265/pull/1)** — The [author of x265 #1062](https://github.com/Multicorewareinc/x265/pull/1062#issuecomment-7725069684) independently reproduced the issue, confirmed the fix and reported all 12,416 test comparisons passed. At their request we submitted the [test](S15.md) to their fix branch. Credit for the encoder fix belongs to xiujunwang-dev.
