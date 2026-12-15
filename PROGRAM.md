@@ -2,6 +2,10 @@
 
 [Choose an open task](https://github.com/ijdf/codec-autoresearch/issues) or propose an experiment. Humans and coding agents are welcome. A good first contribution is a failure reproduced independently. No paid service or leaderboard account is required.
 
+## Small gains count
+
+Three percent is an aspiration. Preserve historical decisions. For a new study predeclare a meaningful effect, uncertainty rule and regression guardrail suited to the cost of the change. Separate filter timings, CPU time, elapsed time, output fidelity and measured joules. An exact, maintainable change below 1% can merit review when it repeats on independent workloads with sufficient precision. Publish all controls and order splits. See [the three-way AVX2 protocol](S18.md#physical-avx2-replication) for a worked example.
+
 ## Before running
 
 1. Record the parent commit, exact code paths, hypothesis, content families, expected work avoided, primary metric, rejection rule, limits and public credit. Identify the human responsible and each model, snapshot, effort and role where exposed. Mark unknowns. Attach no private paths, emails, credentials or video.

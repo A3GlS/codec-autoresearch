@@ -1,0 +1,118 @@
+--- a/source/common/x86/asm-primitives.cpp
++++ b/source/common/x86/asm-primitives.cpp
+@@ -892,6 +892,93 @@
+ 
+ namespace X265_NS {
+ // private x265 namespace
++
++#if X265_DEPTH == 10 && X86_64 && (defined(__GNUC__) || defined(__clang__))
++// Keep the exact high-precision quotient floor(sum/4) in signed 16-bit
++// lanes. The fractional carry is a *signed arithmetic* shift, not truncation.
++// For phase 2, a..d are symmetric sums, inner first. For 1 and 3, mirror
++// around the nearer integer sample, so the zero-coefficient tap is not read.
++template<int N> struct LumaWords { typedef int16_t V __attribute__((vector_size(32))); };
++template<> struct LumaWords<8> { typedef int16_t V __attribute__((vector_size(16))); };
++
++template<class V>
++__attribute__((target("avx2"), always_inline))
++static inline V loadLumaWords(const pixel* p)
++{
++    V x;
++    __builtin_memcpy(&x, p, sizeof(x));
++    return x;
++}
++
++template<int N, int phase, bool toShort, class Out>
++__attribute__((target("avx2"), always_inline))
++static inline void exactLumaLines(const pixel* src, intptr_t ss, Out* dst,
++                                  intptr_t ds, int rows, intptr_t step)
++{
++    typedef typename LumaWords<N>::V V;
++    for (int y = 0; y < rows; y++)
++        for (int x = 0; x < N; x += int(sizeof(V) / sizeof(pixel)))
++        {
++            const pixel* s = src + y * ss + x;
++            V t;
++            if (phase == 2)
++            {
++                const V a = loadLumaWords<V>(s) + loadLumaWords<V>(s + step);
++                const V b = loadLumaWords<V>(s - step) + loadLumaWords<V>(s + 2 * step);
++                const V c = loadLumaWords<V>(s - 2 * step) + loadLumaWords<V>(s + 3 * step);
++                const V d = loadLumaWords<V>(s - 3 * step) + loadLumaWords<V>(s + 4 * step);
++                t = 10 * a - 3 * b + c + ((b - d) >> 2);
++            }
++            else if (phase == 1)
++            {
++                const V c = loadLumaWords<V>(s), r = loadLumaWords<V>(s + step);
++                const V u = 2 * (c - loadLumaWords<V>(s - step)) +
++                            (r - loadLumaWords<V>(s + 2 * step));
++                const V v = loadLumaWords<V>(s + 3 * step) - loadLumaWords<V>(s - 3 * step);
++                t = 3 * (4 * c + r) + loadLumaWords<V>(s - 2 * step) + u + ((u + v) >> 2);
++            }
++            else
++                t = 16 * loadLumaWords<V>(s);
++            if (toShort)
++                t -= 8192;
++            else
++            {
++                t = (t + 8) >> 4;
++                t = t < 0 ? 0 : t;
++                t = t > 1023 ? 1023 : t;
++            }
++            __builtin_memcpy(dst + y * ds + x, &t, sizeof(t));
++        }
++}
++
++template<int N, bool toShort, class Out>
++__attribute__((target("avx2"), always_inline))
++static inline void exactLumaPhase(const pixel* src, intptr_t ss, Out* dst,
++                                  intptr_t ds, int rows, intptr_t step, int phase)
++{
++    if (phase == 2)
++        exactLumaLines<N, 2, toShort>(src, ss, dst, ds, rows, step);
++    else if (phase)
++        exactLumaLines<N, 1, toShort>(phase == 3 ? src + step : src, ss, dst, ds,
++                                      rows, phase == 3 ? -step : step);
++    else
++        exactLumaLines<N, 0, toShort>(src, ss, dst, ds, rows, step);
++}
++
++template<int N, bool vertical>
++__attribute__((target("avx2")))
++static void exactLumaPP(const pixel* src, intptr_t ss, pixel* dst, intptr_t ds, int phase)
++{
++    exactLumaPhase<N, false>(src, ss, dst, ds, N, vertical ? ss : 1, phase);
++}
++
++template<int N>
++__attribute__((target("avx2")))
++static void exactLumaHPS(const pixel* src, intptr_t ss, int16_t* dst, intptr_t ds, int phase, int ext)
++{
++    exactLumaPhase<N, true>(ext ? src - 3 * ss : src, ss, dst, ds, ext ? N + 7 : N, 1, phase);
++}
++#endif
+ 
+ template<int size>
+ void interp_8tap_hv_pp_cpu(const pixel* src, intptr_t srcStride, pixel* dst, intptr_t dstStride, int idxX, int idxY)
+@@ -1924,6 +2011,21 @@
+         p.pu[LUMA_12x16].luma_hpp = PFX(interp_8tap_horiz_pp_12x16_avx2);
+         p.pu[LUMA_24x32].luma_hpp = PFX(interp_8tap_horiz_pp_24x32_avx2);
+         p.pu[LUMA_48x64].luma_hpp = PFX(interp_8tap_horiz_pp_48x64_avx2);
++
++#if X265_DEPTH == 10 && X86_64 && (defined(__GNUC__) || defined(__clang__))
++        p.pu[LUMA_8x8].luma_hpp = exactLumaPP<8, false>;
++        p.pu[LUMA_8x8].luma_vpp = exactLumaPP<8, true>;
++        p.pu[LUMA_8x8].luma_hps = exactLumaHPS<8>;
++        p.pu[LUMA_16x16].luma_hpp = exactLumaPP<16, false>;
++        p.pu[LUMA_16x16].luma_vpp = exactLumaPP<16, true>;
++        p.pu[LUMA_16x16].luma_hps = exactLumaHPS<16>;
++        p.pu[LUMA_32x32].luma_hpp = exactLumaPP<32, false>;
++        p.pu[LUMA_32x32].luma_vpp = exactLumaPP<32, true>;
++        p.pu[LUMA_32x32].luma_hps = exactLumaHPS<32>;
++        p.pu[LUMA_64x64].luma_hpp = exactLumaPP<64, false>;
++        p.pu[LUMA_64x64].luma_vpp = exactLumaPP<64, true>;
++        p.pu[LUMA_64x64].luma_hps = exactLumaHPS<64>;
++#endif
+ 
+         p.chroma[X265_CSP_I420].pu[CHROMA_420_8x8].filter_hps = PFX(interp_4tap_horiz_ps_8x8_avx2);
+         p.chroma[X265_CSP_I420].pu[CHROMA_420_8x4].filter_hps = PFX(interp_4tap_horiz_ps_8x4_avx2);

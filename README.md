@@ -6,6 +6,8 @@ We test small changes to existing encoders that could save computing time or imp
 
 ## Latest research
 
+**[S18 · Which x265 filters get faster?](S18.md)** On one M3 Max, 24 of 25 new rectangular cases cleared the filter screen. One control was too noisy. The full-encoder effect is still open. [Review the measurements](arm-timings.txt) or [test stock vs Q vs Q16 on physical AVX2 hardware](S18.md#physical-avx2-replication). Run `python3 verify_s18.py` to check the saved records.
+
 **[S16 · Four changes together](RESEARCH.md)** — 381 frames per build matched byte for byte. CPU time fell in 15 of 16 measured pairs on one Mac. Median CPU reductions were 1.53% and 2.54%. Elapsed time was noisier. The original 3% target was missed. Independent replication welcome. [Browse 34 research ideas](SEARCH.md), [download the evidence and negative results](research-16.zip) or [replicate the ARM half-pixel patch](arm-half.patch). Run `python3 verify_stack.py` to audit the paired results.
 
 [**S15 · A one-row x265 regression test**](S15.md) — On Apple Silicon we reproduced an unexpected dependency on temporary pixel values and confirmed that xiujunwang-dev’s [PR #1062](https://github.com/Multicorewareinc/x265/pull/1062) removed it in the tested cases. Includes 108 production encodes, 24 diagnostic runs and a proposed standalone test. **Linux replication wanted.**
