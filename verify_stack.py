@@ -44,7 +44,10 @@ def main():
                     wins=sum(x>0 for x in v)
                     check(dict(median=med(v),wins=wins,order=g,max_abs=max(map(abs,v)),med_abs=med(map(abs,v)))==a['summary'][metric])
                     ok &= (med(v)>=3 and wins>=7 and min(g)>0) if t else (abs(med(v))<=2 and med(map(abs,v))<=4 and max(map(abs,v))<=8)
-                    print(k,'AB' if t else 'AA',metric,round(med(v),3),wins,len(v))
+                    loo=[med(v[:i]+v[i+1:]) for i in range(len(v))]
+                    print(k,'AB' if t else 'AA',metric,round(med(v),3),wins,len(v),
+                          'order medians',*[round(x,4) for x in g],
+                          'leave-one-out range',round(min(loo),4),round(max(loo),4))
                 check(ok==a['passed'])
                 if not t:check(ok)
 if __name__=='__main__':main()

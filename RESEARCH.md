@@ -2,7 +2,7 @@
 
 [Search 34 hypotheses](SEARCH.md) · [Download the research archive](research-16.zip) · [Checksum](research-16.sha256) · [Review the ARM patch](arm-half.patch)
 
-**Decision — keep stock.** Four changes produced identical files in these tests. Neither primary clip passed our 3% whole-job screen. A small saving remains plausible. This exploratory M3 Max test cannot establish a general speedup, energy reduction or benefit to fixed-function HEVC hardware.
+**Promising CPU-time result, pending replication.** Four changes produced identical files in these tests. Keep stock as the reference. Neither primary clip passed the original 3% whole-job screen. This exploratory M3 Max test cannot establish a general speedup, energy reduction or benefit to fixed-function HEVC hardware.
 
 ## S16 • combined Mac build
 
@@ -16,6 +16,14 @@ Median paired reductions, positive means less time. Wins count pairs with a redu
 | Running Stream | 1.20%, −0.52% | 1.66% | 2.54% | 6/8, 8/8 |
 
 Two production binaries, default threading, veryfast CRF 25, encoder information disabled. Layout and compiler effects remain possible. This is separate from the single-executable interpolation experiment. Six balanced stock/stock pairs per clip had to pass on both clocks before eight balanced treatment pairs. One extra warmup pair per phase was excluded. Limits on absolute median, median absolute and maximum absolute control differences were 2%, 4% and 8%. Each treatment metric required ≥3% median reduction, ≥7 wins and positive medians in both orders on both clips. Running Stream had one 11.10% absolute elapsed difference in treatment. All pairs retained. Same development clips, no holdout or independent replication.
+
+### What the threshold misses
+
+The combined build used less CPU time in 15 of 16 measured pairs, versus 5 of 12 nominal wins when both labels ran stock. CPU reductions appeared with either run order. Median savings by order were 1.38% and 1.77% on Misty River and 2.66% and 2.54% on Running Stream. In a post hoc sensitivity check, dropping any single pair left the median CPU reduction between 1.0950% and 1.9652% on River and 2.4565% and 2.6225% on Stream. These ranges describe sensitivity to one observation. They are not confidence intervals.
+
+Elapsed time improved in 11 of 16 pairs. The stock/stock Running Stream elapsed median was already +1.20% and the treatment median was +1.66%. The controls ran before treatment. Subtracting the two medians would give a false impression of precision. Two familiar clips on one machine cannot represent a population of videos or processors.
+
+The original threshold selects large joint wins. It also filters out candidates that consistently reduce CPU work by a smaller amount. Keep the original decision and track this as a replication lead. In a new study declare CPU time per frame as primary before running, preserve exact output and a separate elapsed-time regression guardrail, use independent content and machines, and report uncertainty across clips and sessions. Measure joules separately. [Independent ARM filter replication](https://github.com/ijdf/codec-autoresearch/issues/4) can help isolate one component.
 
 Run `python3 verify_stack.py` from the repository root. It checks the ZIP, manifest, schedule, hashes recorded for all 64 encodes, pair statistics and decisions without executing archive code. It cannot authenticate the machine or regenerate the original outputs. See the ZIP README for rerun instructions. The archive includes source, logs, failures and data. It excludes media, compiled builds and some nested packages and traces. OMITTED.txt lists missing original manifest entries. Historical instructions and private-stage labels describe earlier work. Use MANIFEST.sha256 for the published subset.
 
