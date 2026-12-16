@@ -1,6 +1,8 @@
 # Codec Autoresearch
 
-We test small changes to existing encoders that could save computing time or improve picture quality on devices people already own. We publish failures alongside promising results. This is an open research project for codec developers, independent replicators and people working with coding agents.
+We test small changes to open-source encoders, decoders and compression libraries. The goal is to make everyday software do less work on hardware people already own. Coding agents propose changes. Reproducible tests decide what holds up. We publish failed controls and regressions alongside promising results.
+
+**[Rust PNG decoder study](S24.md)** · 100 fewer reallocation requests across 140 decodes of public images. Includes a regression test, the patch and a runnable replication kit. Timing remains unresolved.
 
 **[Run a bounded experiment](PROGRAM.md) · [Pick a task](https://github.com/ijdf/codec-autoresearch/issues) · [Contribution and credit](CONTRIBUTING.md)**
 
